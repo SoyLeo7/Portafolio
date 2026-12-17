@@ -1,2 +1,2 @@
 # Portafolio
-ortafoli tècnic de Leo Beltran – CFGM SMX
+Portafoli tècnic de Leo Beltran – CFGM SMX
