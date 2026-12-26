@@ -2,83 +2,258 @@
 <html lang="ca">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Leo Paolo Beltran – Portafoli tècnic</title>
-<meta name="claude:search" content="Portafoli tècnic personal d’un estudiant de primer de CFGM Sistemes Microinformàtics i Xarxes. Mostra una presentació, projectes, competències tècniques i una certificació de Cisco Networking Academy.">
+<meta name="description" content="Portafoli tècnic de Leo Paolo Beltran, estudiant de CFGM Sistemes Microinformàtics i Xarxes a Monlau.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f7f8fa;--card:#fff;--text:#16202e;--muted:#5a6678;--accent:#1f4e8c;--line:#dde2ea;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10161f;--card:#18212d;--text:#e8edf4;--muted:#9aa7b8;--accent:#7fb0ee;--line:#2a3646;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#10161f;--card:#18212d;--text:#e8edf4;--muted:#9aa7b8;--accent:#7fb0ee;--line:#2a3646;color-scheme:dark}
-*{box-sizing:border-box}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--text);font:17px/1.6 "Segoe UI",system-ui,-apple-system,Arial,sans-serif}
-main{max-width:760px;margin:0 auto;padding:48px 22px 64px}
-h1{font-size:clamp(2rem,6vw,2.8rem);line-height:1.1;margin:0 0 8px}
-h2{font-size:1.35rem;margin:48px 0 14px;padding-bottom:8px;border-bottom:2px solid var(--accent)}
-.sub{color:var(--accent);font-weight:600;font-size:1.1rem;margin:0 0 14px}
-p{margin:0 0 12px;max-width:68ch}
-.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:22px}
-.card h3{margin:0 0 4px;font-size:1.15rem}
-.meta{color:var(--muted);font-size:.95rem;margin:0 0 16px}
-dl{margin:0}
-dt{font-weight:700;margin-top:14px}
-dd{margin:2px 0 0;color:var(--text)}
-ul{padding-left:20px;margin:0}
-li{margin-bottom:6px}
-a{color:var(--accent)}
-a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-.cert-link{display:inline-block;margin-top:8px;font-weight:600}
-footer{margin-top:48px;color:var(--muted);font-size:.9rem}
+  :root{--bg:#0a0a0c;--text:#f4f4f6;--muted:#8e8e93;--accent:#00d2ff;--line:rgba(244,244,246,.1);--mono:"JetBrains Mono",monospace}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:80px}
+  body{background:var(--bg);color:var(--text);font:400 1.05rem/1.65 "Space Grotesk",system-ui,sans-serif}
+  canvas{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+  a{color:var(--accent);text-underline-offset:4px}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+  .wrap{width:min(1120px,100% - 40px);margin:auto}
+
+  nav{position:fixed;top:0;left:0;right:0;z-index:2;background:rgba(10,10,12,.7);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;gap:28px;overflow-x:auto;padding:16px 0;white-space:nowrap}
+  nav a{color:var(--muted);text-decoration:none;font-size:.95rem;transition:color .2s}
+  nav a:hover,nav a[aria-current]{color:var(--text)}
+
+  section{min-height:80vh;display:flex;flex-direction:column;justify-content:center;padding:96px 0}
+  section>.wrap>*{max-width:640px}
+  h1{font-size:clamp(3rem,9vw,6rem);line-height:.98;letter-spacing:-.04em;margin-bottom:28px}
+  h2{font-size:clamp(1.8rem,4vw,2.6rem);letter-spacing:-.02em;margin-bottom:28px}
+  h3{font-size:1.3rem;line-height:1.35;margin-bottom:8px}
+  .lead{font-size:1.25rem;margin-bottom:16px}
+  .muted{color:var(--muted)}
+  .mono{font-family:var(--mono);font-size:.82rem;overflow-wrap:anywhere}
+
+  .glass{background:rgba(18,18,22,.55);border:1px solid var(--line);border-radius:14px;padding:clamp(22px,4vw,36px);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:border-color .3s,transform .3s}
+  .glass:hover{border-color:rgba(0,210,255,.4);transform:translateY(-3px)}
+
+  /* El cas pràctic és una seqüència real: es mostra com a línia de temps */
+  ol{list-style:none;margin-top:28px}
+  ol li{position:relative;padding:0 0 22px 28px;border-left:1px solid var(--line)}
+  ol li:last-child{padding-bottom:0;border-color:transparent}
+  ol li::before{content:"";position:absolute;left:-5px;top:8px;width:9px;height:9px;border-radius:50%;background:var(--bg);border:1px solid var(--accent)}
+  ol li:last-child::before{background:var(--accent)}
+  ol strong{display:block;font-weight:500}
+
+  ul.skills{list-style:none}
+  .skills li{padding:14px 0;border-bottom:1px solid var(--line);transition:padding .25s,color .25s}
+  .skills li:hover{padding-left:10px;color:var(--accent)}
+
+  .btn{display:inline-block;font:500 1rem "Space Grotesk",sans-serif;color:var(--text);background:transparent;border:1px solid var(--line);border-radius:8px;padding:11px 20px;cursor:pointer;text-decoration:none;transition:border-color .2s,background .2s,transform .1s}
+  .btn:hover{border-color:var(--accent);background:rgba(0,210,255,.08)}
+  .btn:active{transform:scale(.97)}
+  .email{display:block;margin:12px 0 20px;font-size:.9rem}
+  footer{padding:32px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+  #toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--text);color:var(--bg);padding:10px 18px;border-radius:8px;transition:.3s;z-index:3;width:max-content;max-width:90vw}
+  #toast.show{opacity:1;transform:translate(-50%,0)}
+
+  @media (max-width:760px){
+    canvas{opacity:.35}
+    nav .wrap{gap:18px}
+    section{min-height:auto;padding:80px 0}
+    #sobre-mi{min-height:100svh}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
+<canvas id="scene" aria-hidden="true"></canvas>
+
+<nav aria-label="Navegació principal"><div class="wrap">
+  <a href="#sobre-mi">Sobre mi</a>
+  <a href="#projectes">Projectes</a>
+  <a href="#certificacions">Certificacions</a>
+  <a href="#competencies">Competències</a>
+  <a href="#contacte">Contacte</a>
+</div></nav>
+
 <main>
-<header>
-<h1>Leo Paolo Beltran</h1>
-<p class="sub">Estudiant de primer de CFGM Sistemes Microinformàtics i Xarxes</p>
-<p>Estudio a Monlau Formació Professional. M’agrada entendre per què falla una cosa i aprendre eines noves pel meu compte. Aquí hi trobaràs els projectes que vaig fent.</p>
-</header>
+  <section id="sobre-mi"><div class="wrap">
+    <h1>Leo Paolo Beltran</h1>
+    <p class="lead">Estudiant de primer de CFGM Sistemes Microinformàtics i Xarxes</p>
+    <p class="muted">Estudio a Monlau Formació Professional. M’agrada entendre per què falla una cosa i aprendre eines noves pel meu compte. Aquí hi trobaràs els projectes que vaig fent.</p>
+  </div></section>
 
-<h2>Projectes</h2>
-<article class="card">
-<h3>Error de connexió entre dos equips a Packet Tracer</h3>
-<p class="meta">Projecte de classe · Xarxes · Packet Tracer</p>
-<dl>
-<dt>Problema</dt>
-<dd>Dos equips d’una xarxa simulada no es podien comunicar entre ells.</dd>
-<dt>Com ho vaig investigar</dt>
-<dd>Vaig revisar les adreces IP i les màscares de cada equip i vaig provar la connexió amb ping.</dd>
-<dt>Solució</dt>
-<dd>Vaig veure que la configuració de la subxarxa era incorrecta i la vaig corregir.</dd>
-<dt>Resultat</dt>
-<dd>Els dos equips es van poder comunicar correctament.</dd>
-</dl>
-</article>
+  <section id="projectes"><div class="wrap">
+    <h2>Projectes</h2>
+    <article class="glass">
+      <h3>Error de connexió entre dos equips a Packet Tracer</h3>
+      <p class="muted mono">Projecte de classe / Xarxes / Packet Tracer</p>
+      <ol>
+        <li><strong>Problema</strong><span class="muted">Dos equips d’una xarxa simulada no es podien comunicar entre ells.</span></li>
+        <li><strong>Com ho vaig investigar</strong><span class="muted">Vaig revisar les adreces IP i les màscares de cada equip i vaig provar la connexió amb <code class="mono">ping</code>.</span></li>
+        <li><strong>Solució</strong><span class="muted">Vaig veure que la configuració de la subxarxa era incorrecta i la vaig corregir.</span></li>
+        <li><strong>Resultat</strong><span class="muted">Els dos equips es van poder comunicar correctament.</span></li>
+      </ol>
+    </article>
+  </div></section>
 
-<h2>Certificacions</h2>
-<article class="card">
-<h3>Introducció a Cisco Packet Tracer</h3>
-<p class="meta">Cisco Networking Academy · 22 de setembre de 2026</p>
-<p>Certificat obtingut per completar amb èxit el curs d’introducció a Cisco Packet Tracer, ofert per Networking Academy a través del programa Cisco Networking Academy.</p>
-<p><strong>Identificador del certificat:</strong> d412f3fd-ce27-414c-a9a0-fcef80e12011</p>
-<a class="cert-link" href="certificat-cisco-packet-tracer.pdf" target="_blank" rel="noopener">Veure el certificat (PDF)</a>
-</article>
+  <section id="certificacions"><div class="wrap">
+    <h2>Certificacions</h2>
+    <article class="glass">
+      <h3>Introducció a Cisco Packet Tracer</h3>
+      <p class="muted">Cisco Networking Academy, 22 de setembre de 2026</p>
+      <p style="margin:16px 0">Certificat obtingut per completar amb èxit el curs d’introducció a Cisco Packet Tracer, ofert per Networking Academy a través del programa Cisco Networking Academy.</p>
+      <p class="muted">Identificador del certificat</p>
+      <p class="mono" style="margin-bottom:22px">d412f3fd-ce27-414c-a9a0-fcef80e12011</p>
+      <a class="btn" href="certificat-cisco-packet-tracer.pdf" target="_blank" rel="noopener">Veure el certificat (PDF)</a>
+    </article>
+  </div></section>
 
-<h2>Competències tècniques</h2>
-<ul>
-<li>Packet Tracer: configuració bàsica de xarxes</li>
-<li>Muntatge i configuració d’ordinadors</li>
-<li>Windows i màquines virtuals</li>
-<li>Python bàsic amb Visual Studio Code</li>
-<li>Moodle i Odoo (entorn acadèmic)</li>
-<li>Microsoft Word, Excel i PowerPoint</li>
-</ul>
+  <section id="competencies"><div class="wrap">
+    <h2>Competències tècniques</h2>
+    <ul class="skills">
+      <li>Packet Tracer: configuració bàsica de xarxes</li>
+      <li>Muntatge i configuració d’ordinadors</li>
+      <li>Windows i màquines virtuals</li>
+      <li>Python bàsic amb Visual Studio Code</li>
+      <li>Moodle i Odoo (entorn acadèmic)</li>
+      <li>Microsoft Word, Excel i PowerPoint</li>
+    </ul>
+  </div></section>
 
-<h2>Contacte</h2>
-<p>Correu: <a href="mailto:leopaolobelroj@campus.monlau.com">leopaolobelroj@campus.monlau.com</a></p>
-<p>Barcelona</p>
-
-<footer>Portafoli en construcció: aniré afegint-hi projectes.</footer>
+  <section id="contacte"><div class="wrap">
+    <h2>Contacte</h2>
+    <div class="glass">
+      <p class="muted">Barcelona</p>
+      <a class="mono email" href="mailto:leopaolobelroj@campus.monlau.com">leopaolobelroj@campus.monlau.com</a>
+      <button class="btn" type="button" id="copy">Copiar el correu</button>
+    </div>
+  </div></section>
 </main>
+
+<footer><div class="wrap">Portafoli en construcció: aniré afegint-hi projectes.</div></footer>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+// Copiar el correu, amb alternativa si el navegador no ho permet
+const toast = document.getElementById('toast');
+let timer;
+document.getElementById('copy').addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText('leopaolobelroj@campus.monlau.com');
+    toast.textContent = 'Correu copiat';
+  } catch {
+    toast.textContent = 'No s’ha pogut copiar. Selecciona el correu manualment.';
+  }
+  toast.classList.add('show');
+  clearTimeout(timer);
+  timer = setTimeout(() => toast.classList.remove('show'), 2500);
+});
+
+// Secció activa al menú
+const links = [...document.querySelectorAll('nav a')];
+const spy = new IntersectionObserver(entries => entries.forEach(e => {
+  if (!e.isIntersecting) return;
+  links.forEach(a => a.hash === '#' + e.target.id
+    ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+}), { rootMargin: '-45% 0px -50% 0px' });
+document.querySelectorAll('section').forEach(s => spy.observe(s));
+</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+/* Escena 3D: una xarxa amb un enllaç trencat entre dos equips.
+   En arribar a "Projectes", l'enllaç es repara i hi circulen paquets (el ping). */
+(() => {
+  if (!window.THREE) return; // sense CDN, la pàgina continua funcionant
+  let renderer;
+  try {
+    renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('scene'), antialias: true, alpha: true });
+  } catch { return; } // sense WebGL
+
+  const CYAN = 0x00d2ff, GREY = 0x8e8e93, V = THREE.Vector3;
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(50, 1, .1, 100);
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const root = new THREE.Group(), cloud = new THREE.Group();
+  root.add(cloud); scene.add(root);
+
+  const lineMat = (color, opacity) => new THREE.LineBasicMaterial({ color, opacity, transparent: true });
+  const geo = pts => new THREE.BufferGeometry().setFromPoints(pts);
+
+  // Nodes repartits uniformement sobre una esfera (espiral de Fibonacci)
+  const N = 70, nodes = [];
+  for (let i = 0; i < N; i++) {
+    const y = 1 - (i / (N - 1)) * 2, r = Math.sqrt(1 - y * y), a = i * 2.39996;
+    nodes.push(new V(Math.cos(a) * r, y, Math.sin(a) * r).multiplyScalar(2.6));
+  }
+  const edges = [];
+  nodes.forEach((p, i) => nodes.slice(i + 1).forEach(q => { if (p.distanceTo(q) < 1.15) edges.push(p, q); }));
+  cloud.add(new THREE.LineSegments(geo(edges), lineMat(GREY, .18)));
+  cloud.add(new THREE.Points(geo(nodes), new THREE.PointsMaterial({ color: GREY, size: .06 })));
+
+  // Els dos equips protagonistes i el seu enllaç (dues meitats)
+  const A = new V(-1.3, -.45, 1), B = new V(1.3, .45, 1);
+  const box = new THREE.EdgesGeometry(new THREE.BoxGeometry(.34, .34, .34));
+  const hosts = [A, B].map(p => {
+    const h = new THREE.LineSegments(box, lineMat(CYAN, 1));
+    h.position.copy(p); root.add(h); return h;
+  });
+  const halves = [A, B].map(p => {
+    const l = new THREE.Line(geo([p, p]), lineMat(CYAN, .8));
+    root.add(l); return l;
+  });
+  const packet = new THREE.Mesh(new THREE.SphereGeometry(.07, 12, 12), new THREE.MeshBasicMaterial({ color: CYAN }));
+  root.add(packet);
+
+  let mx = 0, my = 0, progress = 0, link = 0, baseScale = 1, baseX = 0, frame;
+  const projects = document.getElementById('projectes');
+
+  function resize() {
+    const w = innerWidth, h = innerHeight, mobile = w <= 760;
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h; camera.position.z = 9; camera.updateProjectionMatrix();
+    baseX = mobile ? 0 : Math.min(camera.aspect * 1.9, 3.2); // a la dreta en escriptori
+    baseScale = mobile ? Math.min(1, camera.aspect * 1.4) : 1;
+  }
+
+  function render(t = 0) {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    const k = still ? 1 : .06;
+    progress += ((max > 0 ? scrollY / max : 0) - progress) * k;
+    const fixed = projects.getBoundingClientRect().top < innerHeight * .5 ? 1 : 0;
+    link += (fixed - link) * k;
+
+    root.position.x = baseX;
+    root.scale.setScalar(baseScale * (1 + Math.sin(progress * Math.PI) * .12));
+    root.rotation.y += (mx * .25 + Math.sin(progress * Math.PI * 2) * .35 - root.rotation.y) * k;
+    root.rotation.x += (my * .18 + progress * .3 - root.rotation.x) * k;
+    cloud.rotation.y = (still ? 0 : t * .00006) + progress * 2.5;
+
+    const reach = .3 + .2 * link; // .5 = les dues meitats es toquen
+    halves.forEach((l, i) => {
+      const from = i ? B : A, to = from.clone().lerp(i ? A : B, reach);
+      l.geometry.setFromPoints([from, to]);
+      l.material.opacity = .35 + .55 * link;
+    });
+    hosts.forEach(h => { h.rotation.x = h.rotation.y = still ? .5 : t * .0004; });
+    packet.visible = link > .95 && !still;
+    packet.position.lerpVectors(A, B, (Math.sin(t * .0015) + 1) / 2); // anada i tornada
+    renderer.render(scene, camera);
+  }
+
+  const loop = t => { render(t); frame = requestAnimationFrame(loop); };
+  const start = () => { cancelAnimationFrame(frame); if (!still && !document.hidden) frame = requestAnimationFrame(loop); };
+
+  addEventListener('resize', () => { resize(); render(performance.now()); });
+  addEventListener('pointermove', e => {
+    if (still || e.pointerType === 'touch') return;
+    mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5;
+  });
+  addEventListener('scroll', () => { if (still) render(); }, { passive: true });
+  document.addEventListener('visibilitychange', start); // pausa en pestanyes ocultes
+
+  resize(); render(); start();
+})();
+</script>
 </body>
 </html>
