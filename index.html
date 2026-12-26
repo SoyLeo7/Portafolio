@@ -1,259 +1,2179 @@
 <!DOCTYPE html>
 <html lang="ca">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Leo Paolo Beltran – Portafoli tècnic</title>
-<meta name="description" content="Portafoli tècnic de Leo Paolo Beltran, estudiant de CFGM Sistemes Microinformàtics i Xarxes a Monlau.">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
-<style>
-  :root{--bg:#0a0a0c;--text:#f4f4f6;--muted:#8e8e93;--accent:#00d2ff;--line:rgba(244,244,246,.1);--mono:"JetBrains Mono",monospace}
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth;scroll-padding-top:80px}
-  body{background:var(--bg);color:var(--text);font:400 1.05rem/1.65 "Space Grotesk",system-ui,sans-serif}
-  canvas{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
-  a{color:var(--accent);text-underline-offset:4px}
-  :focus-visible{outline:2px solid var(--accent);outline-offset:4px}
-  .wrap{width:min(1120px,100% - 40px);margin:auto}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Leo Paolo Beltran — Portafoli Tècnic SMX</title>
+  <meta
+    name="description"
+    content="Portafoli tècnic de Leo Paolo Beltran, estudiant de 1r curs de Sistemes Microinformàtics i Xarxes (SMX) a Monlau, Barcelona."
+  />
+  <meta name="theme-color" content="#0a0a0c" />
 
-  nav{position:fixed;top:0;left:0;right:0;z-index:2;background:rgba(10,10,12,.7);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-  nav .wrap{display:flex;gap:28px;overflow-x:auto;padding:16px 0;white-space:nowrap}
-  nav a{color:var(--muted);text-decoration:none;font-size:.95rem;transition:color .2s}
-  nav a:hover,nav a[aria-current]{color:var(--text)}
+  <!-- Tipografies: Space Grotesk (display), Inter (cos) i JetBrains Mono (detalls tècnics) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
 
-  section{min-height:80vh;display:flex;flex-direction:column;justify-content:center;padding:96px 0}
-  section>.wrap>*{max-width:640px}
-  h1{font-size:clamp(3rem,9vw,6rem);line-height:.98;letter-spacing:-.04em;margin-bottom:28px}
-  h2{font-size:clamp(1.8rem,4vw,2.6rem);letter-spacing:-.02em;margin-bottom:28px}
-  h3{font-size:1.3rem;line-height:1.35;margin-bottom:8px}
-  .lead{font-size:1.25rem;margin-bottom:16px}
-  .muted{color:var(--muted)}
-  .mono{font-family:var(--mono);font-size:.82rem;overflow-wrap:anywhere}
+  <style>
+    /* =====================================================================
+       1. VARIABLES I ESTILS BASE
+       ===================================================================== */
+    :root {
+      --bg: #0a0a0c;
+      --surface: rgba(16, 17, 22, 0.56);
+      --surface-hover: rgba(20, 23, 30, 0.76);
+      --surface-strong: rgba(12, 13, 17, 0.82);
 
-  .glass{background:rgba(18,18,22,.55);border:1px solid var(--line);border-radius:14px;padding:clamp(22px,4vw,36px);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:border-color .3s,transform .3s}
-  .glass:hover{border-color:rgba(0,210,255,.4);transform:translateY(-3px)}
+      --text-primary: #f4f4f6;
+      --text-secondary: #8e8e93;
 
-  /* El cas pràctic és una seqüència real: es mostra com a línia de temps */
-  ol{list-style:none;margin-top:28px}
-  ol li{position:relative;padding:0 0 22px 28px;border-left:1px solid var(--line)}
-  ol li:last-child{padding-bottom:0;border-color:transparent}
-  ol li::before{content:"";position:absolute;left:-5px;top:8px;width:9px;height:9px;border-radius:50%;background:var(--bg);border:1px solid var(--accent)}
-  ol li:last-child::before{background:var(--accent)}
-  ol strong{display:block;font-weight:500}
+      --accent: #00d2ff;
+      --accent-rgb: 0, 210, 255;
 
-  ul.skills{list-style:none}
-  .skills li{padding:14px 0;border-bottom:1px solid var(--line);transition:padding .25s,color .25s}
-  .skills li:hover{padding-left:10px;color:var(--accent)}
+      --border: rgba(255, 255, 255, 0.08);
+      --border-hover: rgba(var(--accent-rgb), 0.36);
 
-  .btn{display:inline-block;font:500 1rem "Space Grotesk",sans-serif;color:var(--text);background:transparent;border:1px solid var(--line);border-radius:8px;padding:11px 20px;cursor:pointer;text-decoration:none;transition:border-color .2s,background .2s,transform .1s}
-  .btn:hover{border-color:var(--accent);background:rgba(0,210,255,.08)}
-  .btn:active{transform:scale(.97)}
-  .email{display:block;margin:12px 0 20px;font-size:.9rem}
-  footer{padding:32px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
-  #toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--text);color:var(--bg);padding:10px 18px;border-radius:8px;transition:.3s;z-index:3;width:max-content;max-width:90vw}
-  #toast.show{opacity:1;transform:translate(-50%,0)}
+      --font-display: 'Space Grotesk', 'Inter', sans-serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 
-  @media (max-width:760px){
-    canvas{opacity:.35}
-    nav .wrap{gap:18px}
-    section{min-height:auto;padding:80px 0}
-    #sobre-mi{min-height:100svh}
-  }
-  @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
-</style>
+      --radius-lg: 20px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+
+      --max-width: 1080px;
+      --nav-height: 72px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text-primary);
+      line-height: 1.65;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Enllaç d'accessibilitat per saltar la navegació */
+    .skip-link {
+      position: fixed;
+      top: -100px;
+      left: 16px;
+      z-index: 200;
+      padding: 10px 16px;
+      background: var(--accent);
+      color: #06090c;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 500;
+      border-radius: var(--radius-sm);
+      text-decoration: none;
+      transition: top 180ms var(--ease);
+    }
+
+    .skip-link:focus {
+      top: 16px;
+    }
+
+    /* Canvas 3D fix a pantalla completa */
+    #bg-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -2;
+      pointer-events: none;
+      display: block;
+    }
+
+    /* Vinyeta atmosfèrica molt subtil per mantenir el contrast del text */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 75% 22%, rgba(var(--accent-rgb), 0.08), transparent 44%),
+        radial-gradient(circle at 20% 78%, rgba(var(--accent-rgb), 0.045), transparent 48%),
+        radial-gradient(ellipse at center, transparent 40%, rgba(10, 10, 12, 0.72) 100%);
+    }
+
+    ::selection {
+      background: rgba(var(--accent-rgb), 0.25);
+      color: var(--text-primary);
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Utilitat glassmorphism minimalista */
+    .glass {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      transition:
+        border-color 280ms var(--ease),
+        background-color 280ms var(--ease),
+        transform 320ms var(--ease),
+        box-shadow 320ms var(--ease);
+    }
+
+    .glass-interactive:hover {
+      border-color: var(--border-hover);
+      background: var(--surface-hover);
+      transform: translateY(-3px);
+      box-shadow: 0 18px 42px -24px rgba(var(--accent-rgb), 0.28);
+    }
+
+    /* =====================================================================
+       2. NAVEGACIÓ SUPERIOR
+       ===================================================================== */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--nav-height);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      transition:
+        background-color 260ms var(--ease),
+        border-color 260ms var(--ease),
+        backdrop-filter 260ms var(--ease);
+      border-bottom: 1px solid transparent;
+    }
+
+    .site-header.scrolled {
+      background: rgba(10, 10, 12, 0.72);
+      border-bottom-color: var(--border);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 1rem;
+      letter-spacing: -0.02em;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      white-space: nowrap;
+    }
+
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px rgba(var(--accent-rgb), 0.75);
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      transition: color 200ms var(--ease);
+      position: relative;
+      padding: 4px 0;
+    }
+
+    .nav-links a span {
+      color: rgba(var(--accent-rgb), 0.75);
+      margin-right: 4px;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--text-primary);
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -2px;
+      height: 1px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 240ms var(--ease);
+    }
+
+    .nav-links a.active::after,
+    .nav-links a:hover::after {
+      transform: scaleX(1);
+    }
+
+    .nav-toggle {
+      display: none;
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      align-items: center;
+      justify-content: center;
+      color: var(--text-primary);
+      background: rgba(16, 17, 22, 0.65);
+    }
+
+    /* =====================================================================
+       3. HERO
+       ===================================================================== */
+    .hero {
+      min-height: 100svh;
+      display: flex;
+      align-items: center;
+      padding: calc(var(--nav-height) + 40px) 0 72px;
+      position: relative;
+    }
+
+    .hero-content {
+      max-width: 680px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(16, 17, 22, 0.55);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+      margin-bottom: 28px;
+    }
+
+    .status-pulse {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 0 rgba(var(--accent-rgb), 0.7);
+      animation: pulse 2.6s infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(var(--accent-rgb), 0.65); }
+      70% { box-shadow: 0 0 0 7px rgba(var(--accent-rgb), 0); }
+      100% { box-shadow: 0 0 0 0 rgba(var(--accent-rgb), 0); }
+    }
+
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.6rem, 7vw, 5rem);
+      font-weight: 700;
+      line-height: 1.03;
+      letter-spacing: -0.035em;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 .accent {
+      color: var(--accent);
+    }
+
+    .hero-lead {
+      font-size: clamp(1rem, 2vw, 1.15rem);
+      color: var(--text-secondary);
+      max-width: 56ch;
+      margin-bottom: 36px;
+      font-weight: 400;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 13px 22px;
+      border-radius: var(--radius-md);
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      transition:
+        transform 220ms var(--ease),
+        background-color 220ms var(--ease),
+        border-color 220ms var(--ease),
+        color 220ms var(--ease),
+        box-shadow 220ms var(--ease);
+    }
+
+    .btn svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #06090c;
+      font-weight: 600;
+      border: 1px solid var(--accent);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px -10px rgba(var(--accent-rgb), 0.55);
+    }
+
+    .btn-secondary {
+      background: rgba(16, 17, 22, 0.62);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--border-hover);
+      background: rgba(20, 23, 30, 0.85);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary.copied {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .hero-meta {
+      margin-top: 52px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 28px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+    }
+
+    .hero-meta strong {
+      display: block;
+      color: var(--text-primary);
+      font-weight: 500;
+      margin-bottom: 2px;
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      opacity: 0.7;
+      transition: opacity 220ms var(--ease);
+    }
+
+    .scroll-hint:hover {
+      opacity: 1;
+      color: var(--accent);
+    }
+
+    .scroll-line {
+      width: 1px;
+      height: 30px;
+      background: linear-gradient(to bottom, var(--accent), transparent);
+      animation: scrollLine 2.2s infinite ease-in-out;
+    }
+
+    @keyframes scrollLine {
+      0% { transform: scaleY(0.2); transform-origin: top; opacity: 0.3; }
+      50% { transform: scaleY(1); transform-origin: top; opacity: 1; }
+      100% { transform: scaleY(0.2); transform-origin: bottom; opacity: 0.2; }
+    }
+
+    /* =====================================================================
+       4. SECCIONS GENERALS
+       ===================================================================== */
+    section.block {
+      padding: 108px 0;
+      position: relative;
+      scroll-margin-top: 32px;
+    }
+
+    .section-head {
+      margin-bottom: 44px;
+      max-width: 640px;
+    }
+
+    .section-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-kicker::before {
+      content: "";
+      width: 24px;
+      height: 1px;
+      background: rgba(var(--accent-rgb), 0.6);
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.85rem, 4vw, 2.75rem);
+      font-weight: 600;
+      letter-spacing: -0.028em;
+      line-height: 1.12;
+      margin-bottom: 12px;
+    }
+
+    .section-subtitle {
+      color: var(--text-secondary);
+      font-size: 1rem;
+    }
+
+    /* Animació d'entrada al fer scroll */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition:
+        opacity 680ms var(--ease),
+        transform 680ms var(--ease);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* =====================================================================
+       5. SOBRE MI
+       ===================================================================== */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.9fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .about-card {
+      padding: 36px;
+    }
+
+    .about-card p {
+      color: var(--text-secondary);
+      font-size: 1.03rem;
+      margin-bottom: 18px;
+    }
+
+    .about-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .about-card strong {
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    .about-facts {
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 24px;
+    }
+
+    .fact-item {
+      border-left: 1px solid rgba(var(--accent-rgb), 0.35);
+      padding-left: 18px;
+    }
+
+    .fact-label {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+    }
+
+    .fact-value {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    /* =====================================================================
+       6. PROJECTE DESTACAT (PACKET TRACER)
+       ===================================================================== */
+    .project-card {
+      padding: 40px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .project-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(var(--accent-rgb), 0.55),
+        transparent
+      );
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .tag {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .tag-accent {
+      border-color: rgba(var(--accent-rgb), 0.35);
+      color: var(--accent);
+      background: rgba(var(--accent-rgb), 0.06);
+    }
+
+    .project-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.45rem, 3vw, 2rem);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+
+    .project-desc {
+      color: var(--text-secondary);
+      max-width: 68ch;
+      margin-bottom: 32px;
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .step-box {
+      padding: 20px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: rgba(10, 10, 12, 0.5);
+      transition: border-color 240ms var(--ease);
+    }
+
+    .step-box:hover {
+      border-color: rgba(var(--accent-rgb), 0.32);
+    }
+
+    .step-index {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--accent);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .step-box h3 {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text-primary);
+    }
+
+    .step-box p {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    .step-box code {
+      font-family: var(--font-mono);
+      font-size: 0.82em;
+      color: var(--accent);
+      background: rgba(var(--accent-rgb), 0.08);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+
+    /* Bloc estil terminal minimalista */
+    .terminal {
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: rgba(6, 7, 10, 0.82);
+      overflow: hidden;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+    }
+
+    .terminal-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-size: 0.7rem;
+    }
+
+    .terminal-dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .terminal-dots span {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    .terminal-body {
+      padding: 16px 20px;
+      display: grid;
+      gap: 6px;
+      color: var(--text-secondary);
+      overflow-x: auto;
+    }
+
+    .terminal-line {
+      white-space: nowrap;
+    }
+
+    .t-prompt {
+      color: var(--accent);
+      margin-right: 8px;
+    }
+
+    .t-ok {
+      color: var(--text-primary);
+    }
+
+    /* =====================================================================
+       7. CERTIFICACIONS
+       ===================================================================== */
+    .cert-card {
+      padding: 36px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .cert-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .cert-issuer {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+    }
+
+    .cert-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.35rem, 2.8vw, 1.75rem);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+
+    .cert-desc {
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+      max-width: 60ch;
+      margin-bottom: 22px;
+    }
+
+    .cert-id-row {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: rgba(10, 10, 12, 0.6);
+      max-width: 100%;
+    }
+
+    .cert-id-label {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-secondary);
+    }
+
+    .cert-id-code {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text-primary);
+      word-break: break-all;
+    }
+
+    .icon-copy-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--text-secondary);
+      transition: all 180ms var(--ease);
+    }
+
+    .icon-copy-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .cert-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+    }
+
+    /* =====================================================================
+       8. COMPETÈNCIES
+       ===================================================================== */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .skill-card {
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .skill-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(var(--accent-rgb), 0.25);
+      background: rgba(var(--accent-rgb), 0.06);
+      color: var(--accent);
+    }
+
+    .skill-icon svg {
+      width: 19px;
+      height: 19px;
+    }
+
+    .skill-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.04rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .skill-card p {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    /* =====================================================================
+       9. CONTACTE I PEU DE PÀGINA
+       ===================================================================== */
+    .contact-card {
+      padding: 48px 40px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .contact-location {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+
+    .contact-location svg {
+      width: 15px;
+      height: 15px;
+      color: var(--accent);
+    }
+
+    .contact-card p {
+      max-width: 52ch;
+      color: var(--text-secondary);
+    }
+
+    .email-display {
+      font-family: var(--font-mono);
+      font-size: clamp(0.84rem, 2.2vw, 1.08rem);
+      color: var(--text-primary);
+      padding: 14px 22px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: rgba(10, 10, 12, 0.65);
+      word-break: break-all;
+      letter-spacing: -0.01em;
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 4px;
+    }
+
+    .update-notice {
+      margin-top: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: rgba(var(--accent-rgb), 0.04);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+      text-align: left;
+      max-width: 60ch;
+    }
+
+    .site-footer {
+      padding: 36px 0 48px;
+      border-top: 1px solid var(--border);
+      margin-top: 32px;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+    }
+
+    /* =====================================================================
+       10. TOAST DE NOTIFICACIÓ
+       ===================================================================== */
+    .toast {
+      position: fixed;
+      bottom: 28px;
+      left: 50%;
+      transform: translate(-50%, 24px);
+      z-index: 300;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 18px;
+      border-radius: 999px;
+      background: rgba(14, 17, 22, 0.94);
+      border: 1px solid rgba(var(--accent-rgb), 0.48);
+      box-shadow: 0 14px 36px -12px rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text-primary);
+      opacity: 0;
+      pointer-events: none;
+      transition:
+        opacity 240ms var(--ease),
+        transform 280ms var(--ease);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    .toast svg {
+      width: 15px;
+      height: 15px;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    /* =====================================================================
+       11. RESPONSIVE
+       ===================================================================== */
+    @media (max-width: 960px) {
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .steps-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .cert-card {
+        grid-template-columns: 1fr;
+        align-items: start;
+      }
+
+      .cert-actions {
+        align-items: flex-start;
+      }
+
+      .skills-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 720px) {
+      :root {
+        --nav-height: 64px;
+      }
+
+      .container {
+        padding: 0 18px;
+      }
+
+      .nav-toggle {
+        display: inline-flex;
+      }
+
+      .nav-links {
+        position: fixed;
+        top: var(--nav-height);
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0;
+        padding: 12px 24px 20px;
+        background: rgba(10, 10, 12, 0.96);
+        border-bottom: 1px solid var(--border);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        transform: translateY(-16px);
+        opacity: 0;
+        pointer-events: none;
+        transition:
+          opacity 220ms var(--ease),
+          transform 240ms var(--ease);
+      }
+
+      .nav-links.open {
+        transform: translateY(0);
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .nav-links li {
+        width: 100%;
+      }
+
+      .nav-links a {
+        display: block;
+        width: 100%;
+        padding: 12px 0;
+        font-size: 0.88rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      }
+
+      .nav-links li:last-child a {
+        border-bottom: none;
+      }
+
+      section.block {
+        padding: 78px 0;
+      }
+
+      .about-card,
+      .about-facts,
+      .project-card,
+      .cert-card,
+      .contact-card {
+        padding: 26px 22px;
+      }
+
+      .skills-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .scroll-hint {
+        display: none;
+      }
+
+      .hero-meta {
+        gap: 20px;
+        margin-top: 38px;
+      }
+
+      .hero-actions .btn,
+      .contact-actions .btn {
+        width: 100%;
+      }
+
+      .glass {
+        background: rgba(14, 15, 20, 0.72);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+
+      .status-pulse,
+      .scroll-line {
+        animation: none;
+      }
+    }
+  </style>
 </head>
 <body>
-<canvas id="scene" aria-hidden="true"></canvas>
+  <a href="#contingut" class="skip-link">Salta al contingut principal</a>
 
-<nav aria-label="Navegació principal"><div class="wrap">
-  <a href="#sobre-mi">Sobre mi</a>
-  <a href="#projectes">Projectes</a>
-  <a href="#certificacions">Certificacions</a>
-  <a href="#competencies">Competències</a>
-  <a href="#contacte">Contacte</a>
-</div></nav>
+  <!-- Canvas 3D interactiu de fons -->
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
 
-<main>
-  <section id="sobre-mi"><div class="wrap">
-    <h1>Leo Paolo Beltran</h1>
-    <p class="lead">Estudiant de primer de CFGM Sistemes Microinformàtics i Xarxes</p>
-    <p class="muted">Estudio a Monlau Formació Professional. M’agrada entendre per què falla una cosa i aprendre eines noves pel meu compte. Aquí hi trobaràs els projectes que vaig fent.</p>
-  </div></section>
+  <!-- Navegació fixa -->
+  <header class="site-header" id="site-header">
+    <div class="container nav-inner">
+      <a href="#inici" class="brand" aria-label="Leo Paolo Beltran, inici">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Leo Paolo Beltran</span>
+      </a>
 
-  <section id="projectes"><div class="wrap">
-    <h2>Projectes</h2>
-    <article class="glass">
-      <h3>Error de connexió entre dos equips a Packet Tracer</h3>
-      <p class="muted mono">Projecte de classe / Xarxes / Packet Tracer</p>
-      <ol>
-        <li><strong>Problema</strong><span class="muted">Dos equips d’una xarxa simulada no es podien comunicar entre ells.</span></li>
-        <li><strong>Com ho vaig investigar</strong><span class="muted">Vaig revisar les adreces IP i les màscares de cada equip i vaig provar la connexió amb <code class="mono">ping</code>.</span></li>
-        <li><strong>Solució</strong><span class="muted">Vaig veure que la configuració de la subxarxa era incorrecta i la vaig corregir.</span></li>
-        <li><strong>Resultat</strong><span class="muted">Els dos equips es van poder comunicar correctament.</span></li>
-      </ol>
-    </article>
-  </div></section>
+      <button
+        type="button"
+        class="nav-toggle"
+        id="nav-toggle"
+        aria-label="Obre el menú de navegació"
+        aria-expanded="false"
+        aria-controls="nav-links"
+      >
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <line x1="4" y1="7" x2="20" y2="7"></line>
+          <line x1="4" y1="12" x2="20" y2="12"></line>
+          <line x1="4" y1="17" x2="20" y2="17"></line>
+        </svg>
+      </button>
 
-  <section id="certificacions"><div class="wrap">
-    <h2>Certificacions</h2>
-    <article class="glass">
-      <h3>Introducció a Cisco Packet Tracer</h3>
-      <p class="muted">Cisco Networking Academy, 22 de setembre de 2026</p>
-      <p style="margin:16px 0">Certificat obtingut per completar amb èxit el curs d’introducció a Cisco Packet Tracer, ofert per Networking Academy a través del programa Cisco Networking Academy.</p>
-      <p class="muted">Identificador del certificat</p>
-      <p class="mono" style="margin-bottom:22px">d412f3fd-ce27-414c-a9a0-fcef80e12011</p>
-      <a class="btn" href="certificat-cisco-packet-tracer.pdf" target="_blank" rel="noopener">Veure el certificat (PDF)</a>
-    </article>
-  </div></section>
-
-  <section id="competencies"><div class="wrap">
-    <h2>Competències tècniques</h2>
-    <ul class="skills">
-      <li>Packet Tracer: configuració bàsica de xarxes</li>
-      <li>Muntatge i configuració d’ordinadors</li>
-      <li>Windows i màquines virtuals</li>
-      <li>Python bàsic amb Visual Studio Code</li>
-      <li>Moodle i Odoo (entorn acadèmic)</li>
-      <li>Microsoft Word, Excel i PowerPoint</li>
-    </ul>
-  </div></section>
-
-  <section id="contacte"><div class="wrap">
-    <h2>Contacte</h2>
-    <div class="glass">
-      <p class="muted">Barcelona</p>
-      <a class="mono email" href="mailto:leopaolobelroj@campus.monlau.com">leopaolobelroj@campus.monlau.com</a>
-      <button class="btn" type="button" id="copy">Copiar el correu</button>
+      <nav aria-label="Navegació principal">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="#sobre-mi"><span>01.</span>Sobre mi</a></li>
+          <li><a href="#projectes"><span>02.</span>Projectes</a></li>
+          <li><a href="#certificacions"><span>03.</span>Certificacions</a></li>
+          <li><a href="#competencies"><span>04.</span>Competències</a></li>
+          <li><a href="#contacte"><span>05.</span>Contacte</a></li>
+        </ul>
+      </nav>
     </div>
-  </div></section>
-</main>
+  </header>
 
-<footer><div class="wrap">Portafoli en construcció: aniré afegint-hi projectes.</div></footer>
-<div id="toast" role="status" aria-live="polite"></div>
+  <main id="contingut">
+    <!-- =================================================================
+         HERO
+         ================================================================= -->
+    <section class="hero" id="inici" data-scene-index="0">
+      <div class="container">
+        <div class="hero-content">
+          <div class="status-pill">
+            <span class="status-pulse" aria-hidden="true"></span>
+            <span>SMX · 1r curs · Monlau · Portafoli en actualització</span>
+          </div>
 
-<script>
-// Copiar el correu, amb alternativa si el navegador no ho permet
-const toast = document.getElementById('toast');
-let timer;
-document.getElementById('copy').addEventListener('click', async () => {
-  try {
-    await navigator.clipboard.writeText('leopaolobelroj@campus.monlau.com');
-    toast.textContent = 'Correu copiat';
-  } catch {
-    toast.textContent = 'No s’ha pogut copiar. Selecciona el correu manualment.';
-  }
-  toast.classList.add('show');
-  clearTimeout(timer);
-  timer = setTimeout(() => toast.classList.remove('show'), 2500);
-});
+          <h1>
+            Leo Paolo<br />
+            <span class="accent">Beltran</span>
+          </h1>
 
-// Secció activa al menú
-const links = [...document.querySelectorAll('nav a')];
-const spy = new IntersectionObserver(entries => entries.forEach(e => {
-  if (!e.isIntersecting) return;
-  links.forEach(a => a.hash === '#' + e.target.id
-    ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
-}), { rootMargin: '-45% 0px -50% 0px' });
-document.querySelectorAll('section').forEach(s => spy.observe(s));
-</script>
+          <p class="hero-lead">
+            Alumne de primer any del grau mitjà de Sistemes Microinformàtics i Xarxes
+            al centre Monlau. Amb interès per entendre fallades tècniques, analitzar
+            xarxes i aprendre noves eines pas a pas.
+          </p>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script>
-/* Escena 3D: una xarxa amb un enllaç trencat entre dos equips.
-   En arribar a "Projectes", l'enllaç es repara i hi circulen paquets (el ping). */
-(() => {
-  if (!window.THREE) return; // sense CDN, la pàgina continua funcionant
-  let renderer;
-  try {
-    renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('scene'), antialias: true, alpha: true });
-  } catch { return; } // sense WebGL
+          <div class="hero-actions">
+            <a href="#projectes" class="btn btn-primary">
+              <span>Veure projecte destacat</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
 
-  const CYAN = 0x00d2ff, GREY = 0x8e8e93, V = THREE.Vector3;
-  const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(50, 1, .1, 100);
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const root = new THREE.Group(), cloud = new THREE.Group();
-  root.add(cloud); scene.add(root);
+            <button
+              type="button"
+              class="btn btn-secondary copy-trigger"
+              data-copy="leopaolobelroj@campus.monlau.com"
+              data-toast="Correu electrònic copiat al porta-retalls"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              <span class="copy-label">Copiar correu</span>
+            </button>
+          </div>
 
-  const lineMat = (color, opacity) => new THREE.LineBasicMaterial({ color, opacity, transparent: true });
-  const geo = pts => new THREE.BufferGeometry().setFromPoints(pts);
+          <div class="hero-meta">
+            <div>
+              <strong>Monlau</strong>
+              <span>GM SMX · 1r any</span>
+            </div>
+            <div>
+              <strong>Barcelona</strong>
+              <span>Espanya</span>
+            </div>
+            <div>
+              <strong>Cisco NetAcad</strong>
+              <span>Packet Tracer · Setembre 2026</span>
+            </div>
+          </div>
+        </div>
+      </div>
 
-  // Nodes repartits uniformement sobre una esfera (espiral de Fibonacci)
-  const N = 70, nodes = [];
-  for (let i = 0; i < N; i++) {
-    const y = 1 - (i / (N - 1)) * 2, r = Math.sqrt(1 - y * y), a = i * 2.39996;
-    nodes.push(new V(Math.cos(a) * r, y, Math.sin(a) * r).multiplyScalar(2.6));
-  }
-  const edges = [];
-  nodes.forEach((p, i) => nodes.slice(i + 1).forEach(q => { if (p.distanceTo(q) < 1.15) edges.push(p, q); }));
-  cloud.add(new THREE.LineSegments(geo(edges), lineMat(GREY, .18)));
-  cloud.add(new THREE.Points(geo(nodes), new THREE.PointsMaterial({ color: GREY, size: .06 })));
+      <a href="#sobre-mi" class="scroll-hint" aria-label="Desplaça cap a la secció Sobre mi">
+        <span>Explora</span>
+        <span class="scroll-line" aria-hidden="true"></span>
+      </a>
+    </section>
 
-  // Els dos equips protagonistes i el seu enllaç (dues meitats)
-  const A = new V(-1.3, -.45, 1), B = new V(1.3, .45, 1);
-  const box = new THREE.EdgesGeometry(new THREE.BoxGeometry(.34, .34, .34));
-  const hosts = [A, B].map(p => {
-    const h = new THREE.LineSegments(box, lineMat(CYAN, 1));
-    h.position.copy(p); root.add(h); return h;
-  });
-  const halves = [A, B].map(p => {
-    const l = new THREE.Line(geo([p, p]), lineMat(CYAN, .8));
-    root.add(l); return l;
-  });
-  const packet = new THREE.Mesh(new THREE.SphereGeometry(.07, 12, 12), new THREE.MeshBasicMaterial({ color: CYAN }));
-  root.add(packet);
+    <!-- =================================================================
+         01. SOBRE MI
+         ================================================================= -->
+    <section class="block" id="sobre-mi" data-scene-index="1">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker">01 · Perfil</span>
+          <h2 class="section-title">Sobre mi</h2>
+          <p class="section-subtitle">
+            Formació tècnica de base amb enfocament pràctic en resolució de problemes.
+          </p>
+        </div>
 
-  let mx = 0, my = 0, progress = 0, link = 0, baseScale = 1, baseX = 0, frame;
-  const projects = document.getElementById('projectes');
+        <div class="about-grid">
+          <div class="glass glass-interactive about-card reveal">
+            <p>
+              Soc en <strong>Leo Paolo Beltran</strong>, alumne de primer any del cicle
+              formatiu de grau mitjà de <strong>Sistemes Microinformàtics i Xarxes (SMX)</strong>
+              al centre <strong>Monlau</strong>.
+            </p>
+            <p>
+              M'interessa especialment entendre l'origen real de les fallades tècniques,
+              comprovar hipòtesis amb rigor i aprendre noves eines que em permetin treballar
+              amb més claredat tant en xarxes com en sistemes i programació inicial.
+            </p>
+          </div>
 
-  function resize() {
-    const w = innerWidth, h = innerHeight, mobile = w <= 760;
-    renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
-    renderer.setSize(w, h, false);
-    camera.aspect = w / h; camera.position.z = 9; camera.updateProjectionMatrix();
-    baseX = mobile ? 0 : Math.min(camera.aspect * 1.9, 3.2); // a la dreta en escriptori
-    baseScale = mobile ? Math.min(1, camera.aspect * 1.4) : 1;
-  }
+          <aside class="glass about-facts reveal" aria-label="Resum del perfil">
+            <div class="fact-item">
+              <div class="fact-label">Formació actual</div>
+              <div class="fact-value">GM SMX (1r any) · Monlau</div>
+            </div>
+            <div class="fact-item">
+              <div class="fact-label">Enfocament</div>
+              <div class="fact-value">Diagnòstic de fallades i aprenentatge continu</div>
+            </div>
+            <div class="fact-item">
+              <div class="fact-label">Ubicació</div>
+              <div class="fact-value">Barcelona</div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
 
-  function render(t = 0) {
-    const max = document.documentElement.scrollHeight - innerHeight;
-    const k = still ? 1 : .06;
-    progress += ((max > 0 ? scrollY / max : 0) - progress) * k;
-    const fixed = projects.getBoundingClientRect().top < innerHeight * .5 ? 1 : 0;
-    link += (fixed - link) * k;
+    <!-- =================================================================
+         02. PROJECTES
+         ================================================================= -->
+    <section class="block" id="projectes" data-scene-index="2">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker">02 · Projectes</span>
+          <h2 class="section-title">Projecte destacat</h2>
+          <p class="section-subtitle">
+            Anàlisi pas a pas d'una incidència de connectivitat en xarxa simulada.
+          </p>
+        </div>
 
-    root.position.x = baseX;
-    root.scale.setScalar(baseScale * (1 + Math.sin(progress * Math.PI) * .12));
-    root.rotation.y += (mx * .25 + Math.sin(progress * Math.PI * 2) * .35 - root.rotation.y) * k;
-    root.rotation.x += (my * .18 + progress * .3 - root.rotation.x) * k;
-    cloud.rotation.y = (still ? 0 : t * .00006) + progress * 2.5;
+        <article class="glass glass-interactive project-card reveal">
+          <div class="project-tags">
+            <span class="tag tag-accent">Cas pràctic 01</span>
+            <span class="tag">Cisco Packet Tracer</span>
+            <span class="tag">Diagnòstic IP</span>
+            <span class="tag">Subxarxes</span>
+          </div>
 
-    const reach = .3 + .2 * link; // .5 = les dues meitats es toquen
-    halves.forEach((l, i) => {
-      const from = i ? B : A, to = from.clone().lerp(i ? A : B, reach);
-      l.geometry.setFromPoints([from, to]);
-      l.material.opacity = .35 + .55 * link;
+          <h3 class="project-title">Resolució de fallades de comunicació a Packet Tracer</h3>
+
+          <p class="project-desc">
+            Intervenció pràctica sobre un escenari de xarxa amb pèrdua de connectivitat entre
+            equips. L'objectiu va ser localitzar la causa de l'error mitjançant verificacions
+            bàsiques i corregir la configuració de subxarxa per recuperar el trànsit.
+          </p>
+
+          <div class="steps-grid">
+            <div class="step-box">
+              <span class="step-index">01 · DETECCIÓ</span>
+              <h3>Problema de comunicació</h3>
+              <p>
+                Identificació dels equips sense connectivitat dins la topologia i delimitació
+                del segment afectat abans d'aplicar canvis.
+              </p>
+            </div>
+
+            <div class="step-box">
+              <span class="step-index">02 · DIAGNÒSTIC</span>
+              <h3>Adreçament IP i màscares</h3>
+              <p>
+                Execució de proves amb <code>ping</code> i revisió detallada de les adreces IP
+                i les màscares de subxarxa assignades a cada dispositiu.
+              </p>
+            </div>
+
+            <div class="step-box">
+              <span class="step-index">03 · SOLUCIÓ</span>
+              <h3>Ajust final de subxarxa</h3>
+              <p>
+                Correcció de la subxarxa per alinear els paràmetres dels equips i validació
+                final de la connexió restablerta.
+              </p>
+            </div>
+          </div>
+
+          <div class="terminal" role="region" aria-label="Resum esquemàtic del procediment">
+            <div class="terminal-bar">
+              <div class="terminal-dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <span>packet-tracer · procediment de diagnòstic</span>
+            </div>
+            <div class="terminal-body">
+              <div class="terminal-line">
+                <span class="t-prompt">&gt;</span>ping &lt;equip-destí&gt; &nbsp;· sense resposta (error de comunicació detectat)
+              </div>
+              <div class="terminal-line">
+                <span class="t-prompt">&gt;</span>revisió: comprovació d'adreçament IP i màscara de subxarxa
+              </div>
+              <div class="terminal-line">
+                <span class="t-prompt">&gt;</span>ajust: correcció de la subxarxa dins l'escenari a Packet Tracer
+              </div>
+              <div class="terminal-line t-ok">
+                <span class="t-prompt">&gt;</span>ping &lt;equip-destí&gt; &nbsp;· connexió restablerta correctament
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         03. CERTIFICACIONS
+         ================================================================= -->
+    <section class="block" id="certificacions" data-scene-index="3">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker">03 · Acreditacions</span>
+          <h2 class="section-title">Certificacions</h2>
+          <p class="section-subtitle">
+            Formació certificada vinculada a la simulació i pràctica de xarxes.
+          </p>
+        </div>
+
+        <article class="glass glass-interactive cert-card reveal">
+          <div>
+            <div class="cert-header">
+              <span class="cert-issuer">Cisco Networking Academy</span>
+              <span class="tag tag-accent">Setembre 2026</span>
+            </div>
+
+            <h3 class="cert-title">Acreditació en Cisco Packet Tracer</h3>
+
+            <p class="cert-desc">
+              Acreditació expedida per Cisco Networking Academy el setembre de 2026 al voltant
+              de l'ús de Packet Tracer per a la simulació i comprensió d'entorns de xarxa.
+            </p>
+
+            <div class="cert-id-row">
+              <span class="cert-id-label">ID</span>
+              <code class="cert-id-code">d412f3fd-ce27-414c-a9a0-fcef80e12011</code>
+              <button
+                type="button"
+                class="icon-copy-btn copy-trigger"
+                data-copy="d412f3fd-ce27-414c-a9a0-fcef80e12011"
+                data-toast="ID del certificat copiat al porta-retalls"
+                aria-label="Copia l'ID del certificat"
+              >
+                <span class="copy-label">Copiar</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="cert-actions">
+            <!-- Substitueix "certificat-packet-tracer.pdf" per la ruta exacta del PDF al teu repositori -->
+            <a
+              href="certificat-packet-tracer.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-primary"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="12" y1="18" x2="12" y2="12"></line>
+                <polyline points="9 15 12 18 15 15"></polyline>
+              </svg>
+              <span>Veure PDF</span>
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         04. COMPETÈNCIES
+         ================================================================= -->
+    <section class="block" id="competencies" data-scene-index="4">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker">04 · Habilitats</span>
+          <h2 class="section-title">Competències tècniques</h2>
+          <p class="section-subtitle">
+            Base pràctica adquirida durant el primer curs de SMX i el treball de laboratori.
+          </p>
+        </div>
+
+        <div class="skills-grid">
+          <article class="glass glass-interactive skill-card reveal">
+            <div class="skill-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="5" r="3"></circle>
+                <circle cx="5" cy="19" r="3"></circle>
+                <circle cx="19" cy="19" r="3"></circle>
+                <line x1="10.2" y1="7.4" x2="6.8" y2="16.6"></line>
+                <line x1="13.8" y1="7.4" x2="17.2" y2="16.6"></line>
+                <line x1="8" y1="19" x2="16" y2="19"></line>
+              </svg>
+            </div>
+            <h3>Configuració bàsica de xarxes</h3>
+            <p>
+              Simulació d'escenaris a Packet Tracer, revisió d'adreçament IP, màscares de
+              subxarxa i proves de connectivitat.
+            </p>
+          </article>
+
+          <article class="glass glass-interactive skill-card reveal">
+            <div class="skill-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="4" width="16" height="16" rx="2"></rect>
+                <rect x="9" y="9" width="6" height="6"></rect>
+                <line x1="9" y1="1" x2="9" y2="4"></line>
+                <line x1="15" y1="1" x2="15" y2="4"></line>
+                <line x1="9" y1="20" x2="9" y2="23"></line>
+                <line x1="15" y1="20" x2="15" y2="23"></line>
+                <line x1="20" y1="9" x2="23" y2="9"></line>
+                <line x1="20" y1="14" x2="23" y2="14"></line>
+                <line x1="1" y1="9" x2="4" y2="9"></line>
+                <line x1="1" y1="14" x2="4" y2="14"></line>
+              </svg>
+            </div>
+            <h3>Muntatge d'ordinadors</h3>
+            <p>
+              Identificació de components interns, muntatge físic d'equips d'escriptori i
+              verificació bàsica de maquinari.
+            </p>
+          </article>
+
+          <article class="glass glass-interactive skill-card reveal">
+            <div class="skill-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+                <line x1="8" y1="21" x2="16" y2="21"></line>
+                <line x1="12" y1="17" x2="12" y2="21"></line>
+              </svg>
+            </div>
+            <h3>Entorns Windows i virtualització</h3>
+            <p>
+              Configuració i manteniment bàsic de sistemes Windows i ús de màquines virtuals
+              per a proves controlades.
+            </p>
+          </article>
+
+          <article class="glass glass-interactive skill-card reveal">
+            <div class="skill-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 18 22 12 16 6"></polyline>
+                <polyline points="8 6 2 12 8 18"></polyline>
+              </svg>
+            </div>
+            <h3>Iniciació a Python amb VS Code</h3>
+            <p>
+              Primers passos en lògica de programació i scripts bàsics desenvolupats dins de
+              Visual Studio Code.
+            </p>
+          </article>
+
+          <article class="glass glass-interactive skill-card reveal">
+            <div class="skill-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+              </svg>
+            </div>
+            <h3>Gestió acadèmica a Moodle i Odoo</h3>
+            <p>
+              Organització de tasques, seguiment formatiu i gestió diària en plataformes
+              acadèmiques Moodle i Odoo.
+            </p>
+          </article>
+
+          <article class="glass glass-interactive skill-card reveal">
+            <div class="skill-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="16" y1="13" x2="8" y2="13"></line>
+                <line x1="16" y1="17" x2="8" y2="17"></line>
+              </svg>
+            </div>
+            <h3>Ofimàtica</h3>
+            <p>
+              Redacció de documentació tècnica, informes pràctics, presentacions i fulls de
+              càlcul orientats al treball acadèmic.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         05. CONTACTE
+         ================================================================= -->
+    <section class="block" id="contacte" data-scene-index="5">
+      <div class="container">
+        <div class="glass contact-card reveal">
+          <span class="section-kicker" style="margin-bottom: 0;">05 · Contacte</span>
+
+          <h2 class="section-title" style="margin-bottom: 0;">Parlem</h2>
+
+          <div class="contact-location">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+            <span>Barcelona</span>
+          </div>
+
+          <p>
+            Pots contactar amb mi a través del meu correu institucional del centre Monlau.
+          </p>
+
+          <div class="email-display" id="contact-email">leopaolobelroj@campus.monlau.com</div>
+
+          <div class="contact-actions">
+            <button
+              type="button"
+              class="btn btn-primary copy-trigger"
+              data-copy="leopaolobelroj@campus.monlau.com"
+              data-toast="Correu electrònic copiat al porta-retalls"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              <span class="copy-label">Copiar correu electrònic</span>
+            </button>
+
+            <a href="mailto:leopaolobelroj@campus.monlau.com" class="btn btn-secondary">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                <polyline points="22,6 12,13 2,6"></polyline>
+              </svg>
+              <span>Enviar un correu</span>
+            </a>
+          </div>
+
+          <div class="update-notice">
+            <span class="status-pulse" aria-hidden="true"></span>
+            <span>
+              Avís: aquest portafoli es troba en constant actualització amb noves pràctiques,
+              projectes tècnics i certificacions.
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 Leo Paolo Beltran</span>
+      <span>Monlau · SMX · Barcelona</span>
+    </div>
+  </footer>
+
+  <!-- Notificació visual (toast) -->
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="20 6 9 17 4 12"></polyline>
+    </svg>
+    <span id="toast-message">Copiat</span>
+  </div>
+
+  <!-- Three.js r128 (UMD global estable per a GitHub Pages i ús local) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      /* ===================================================================
+         A. INTERFÍCIE: MENÚ MÒBIL, HEADER, SCROLL REVEAL I COPIAT
+         =================================================================== */
+      const header = document.getElementById('site-header');
+      const navToggle = document.getElementById('nav-toggle');
+      const navLinksContainer = document.getElementById('nav-links');
+      const navLinks = Array.from(document.querySelectorAll('.nav-links a'));
+      const sections = Array.from(document.querySelectorAll('main section[id]'));
+
+      // Estat del header al fer scroll
+      const updateHeaderState = () => {
+        header.classList.toggle('scrolled', window.scrollY > 24);
+      };
+      updateHeaderState();
+      window.addEventListener('scroll', updateHeaderState, { passive: true });
+
+      // Menú desplegable mòbil
+      const closeMenu = () => {
+        navLinksContainer.classList.remove('open');
+        navToggle.setAttribute('aria-expanded', 'false');
+        navToggle.setAttribute('aria-label', 'Obre el menú de navegació');
+      };
+
+      navToggle.addEventListener('click', () => {
+        const isOpen = navLinksContainer.classList.toggle('open');
+        navToggle.setAttribute('aria-expanded', String(isOpen));
+        navToggle.setAttribute(
+          'aria-label',
+          isOpen ? 'Tanca el menú de navegació' : 'Obre el menú de navegació'
+        );
+      });
+
+      navLinks.forEach((link) => {
+        link.addEventListener('click', closeMenu);
+      });
+
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeMenu();
+      });
+
+      window.addEventListener('resize', () => {
+        if (window.innerWidth > 720) closeMenu();
+      });
+
+      // Animació suau d'aparició (reveal) amb IntersectionObserver
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const revealItems = document.querySelectorAll('.reveal');
+
+      if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+        revealItems.forEach((el) => el.classList.add('visible'));
+      } else {
+        const revealObserver = new IntersectionObserver(
+          (entries, obs) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                obs.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.14, rootMargin: '0px 0px -40px 0px' }
+        );
+        revealItems.forEach((el) => revealObserver.observe(el));
+      }
+
+      // Seguiment de secció activa (per al menú i per a l'escena 3D)
+      let activeSceneIndex = 0;
+
+      const updateActiveSection = () => {
+        const probeY = window.scrollY + window.innerHeight * 0.38;
+        let currentId = sections[0]?.id || 'inici';
+        let currentIndex = 0;
+
+        sections.forEach((section, idx) => {
+          if (section.offsetTop <= probeY) {
+            currentId = section.id;
+            currentIndex = Number(section.dataset.sceneIndex ?? idx);
+          }
+        });
+
+        activeSceneIndex = currentIndex;
+
+        navLinks.forEach((link) => {
+          const isMatch = link.getAttribute('href') === `#${currentId}`;
+          link.classList.toggle('active', isMatch);
+        });
+      };
+
+      updateActiveSection();
+      window.addEventListener('scroll', updateActiveSection, { passive: true });
+      window.addEventListener('resize', updateActiveSection);
+
+      // Notificació visual (toast) i utilitat de copiat amb fallback
+      const toastEl = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-message');
+      let toastTimer = null;
+
+      const showToast = (message) => {
+        toastMsg.textContent = message;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.remove('show');
+        }, 2400);
+      };
+
+      const copyText = async (text) => {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+          return;
+        }
+        const helper = document.createElement('textarea');
+        helper.value = text;
+        helper.setAttribute('readonly', '');
+        helper.style.position = 'fixed';
+        helper.style.opacity = '0';
+        document.body.appendChild(helper);
+        helper.select();
+        document.execCommand('copy');
+        document.body.removeChild(helper);
+      };
+
+      document.querySelectorAll('.copy-trigger').forEach((btn) => {
+        const label = btn.querySelector('.copy-label');
+        const originalText = label ? label.textContent : '';
+        let btnTimer = null;
+
+        btn.addEventListener('click', async () => {
+          const text = btn.dataset.copy;
+          const toastText = btn.dataset.toast || 'Copiat al porta-retalls';
+          try {
+            await copyText(text);
+            showToast(toastText);
+            btn.classList.add('copied');
+            if (label) label.textContent = 'Copiat!';
+            clearTimeout(btnTimer);
+            btnTimer = setTimeout(() => {
+              btn.classList.remove('copied');
+              if (label) label.textContent = originalText;
+            }, 2200);
+          } catch {
+            showToast('No s\'ha pogut copiar automàticament');
+          }
+        });
+      });
+
+      /* ===================================================================
+         B. ESCENA 3D MINIMALISTA AMB THREE.JS (TOPOLOGIA DE XARXA)
+         =================================================================== */
+      const startThreeWhenReady = () => {
+        if (typeof THREE === 'undefined') {
+          // Espera breu per al script defer si encara està carregant
+          setTimeout(() => {
+            if (typeof THREE !== 'undefined') initThreeScene();
+          }, 120);
+          return;
+        }
+        initThreeScene();
+      };
+
+      const initThreeScene = () => {
+        const canvas = document.getElementById('bg-canvas');
+        if (!canvas) return;
+
+        let renderer;
+        try {
+          renderer = new THREE.WebGLRenderer({
+            canvas,
+            antialias: true,
+            alpha: true,
+            powerPreference: 'low-power',
+          });
+        } catch {
+          return; // Fallback silenciós: el disseny CSS continua intacte
+        }
+
+        const scene = new THREE.Scene();
+        scene.fog = new THREE.FogExp2(0x0a0a0c, 0.055);
+
+        let width = window.innerWidth;
+        let height = window.innerHeight;
+        let isMobile = width < 820;
+
+        const camera = new THREE.PerspectiveCamera(48, width / height, 0.1, 60);
+        camera.position.set(0, 0, isMobile ? 8.6 : 7.2);
+
+        renderer.setClearColor(0x0a0a0c, 0);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.setSize(width, height, false);
+
+        // Grup principal (afectat per parallax i transicions de scroll)
+        const networkGroup = new THREE.Group();
+        scene.add(networkGroup);
+
+        // 1. Nucli geomètric wireframe (icosaedre tècnic molt subtil)
+        const icoBase = new THREE.IcosahedronGeometry(1.75, 1);
+        const icoEdges = new THREE.EdgesGeometry(icoBase);
+        const icoMat = new THREE.LineBasicMaterial({
+          color: 0x00d2ff,
+          transparent: true,
+          opacity: isMobile ? 0.1 : 0.15,
+          depthWrite: false,
+        });
+        const coreWireframe = new THREE.LineSegments(icoEdges, icoMat);
+        networkGroup.add(coreWireframe);
+
+        // Anell orbital mínim per donar profunditat espacial
+        const ringSegments = 96;
+        const ringPositions = new Float32Array(ringSegments * 3);
+        const ringRadius = 2.55;
+        for (let i = 0; i < ringSegments; i++) {
+          const angle = (i / ringSegments) * Math.PI * 2;
+          ringPositions[i * 3] = Math.cos(angle) * ringRadius;
+          ringPositions[i * 3 + 1] = 0;
+          ringPositions[i * 3 + 2] = Math.sin(angle) * ringRadius;
+        }
+        const ringGeom = new THREE.BufferGeometry();
+        ringGeom.setAttribute('position', new THREE.BufferAttribute(ringPositions, 3));
+        const ringMat = new THREE.LineBasicMaterial({
+          color: 0x00d2ff,
+          transparent: true,
+          opacity: isMobile ? 0.08 : 0.12,
+          depthWrite: false,
+        });
+        const orbitalRing = new THREE.LineLoop(ringGeom, ringMat);
+        orbitalRing.rotation.x = Math.PI * 0.36;
+        orbitalRing.rotation.z = -Math.PI * 0.12;
+        networkGroup.add(orbitalRing);
+
+        // 2. Xarxa de nodes connectats per línies dinàmiques
+        const NODE_COUNT = isMobile ? 42 : 68;
+        const MAX_RADIUS = 3.15;
+        const MIN_RADIUS = 1.05;
+        const LINK_DIST = isMobile ? 1.5 : 1.65;
+        const LINK_DIST_SQ = LINK_DIST * LINK_DIST;
+
+        const nodes = [];
+        const nodePositions = new Float32Array(NODE_COUNT * 3);
+
+        // Distribució esfèrica equilibrada (espiral àuria + petita variació)
+        const goldenAngle = Math.PI * (3 - Math.sqrt(5));
+        for (let i = 0; i < NODE_COUNT; i++) {
+          const yNorm = 1 - (i / (NODE_COUNT - 1)) * 2;
+          const ring = Math.sqrt(1 - yNorm * yNorm);
+          const theta = goldenAngle * i + (Math.random() - 0.5) * 0.45;
+          const radius = MIN_RADIUS + Math.random() * (MAX_RADIUS - MIN_RADIUS);
+
+          const x = Math.cos(theta) * ring * radius;
+          const y = yNorm * radius * 0.88;
+          const z = Math.sin(theta) * ring * radius;
+
+          nodePositions[i * 3] = x;
+          nodePositions[i * 3 + 1] = y;
+          nodePositions[i * 3 + 2] = z;
+
+          nodes.push({
+            baseX: x,
+            baseY: y,
+            baseZ: z,
+            speed: 0.25 + Math.random() * 0.45,
+            amp: 0.08 + Math.random() * 0.16,
+            phase: Math.random() * Math.PI * 2,
+          });
+        }
+
+        // Textura circular suau per als nodes (evita punts quadrats)
+        const createNodeTexture = () => {
+          const size = 64;
+          const c = document.createElement('canvas');
+          c.width = size;
+          c.height = size;
+          const ctx = c.getContext('2d');
+          const grad = ctx.createRadialGradient(
+            size / 2, size / 2, 0,
+            size / 2, size / 2, size / 2
+          );
+          grad.addColorStop(0, 'rgba(244, 250, 255, 1)');
+          grad.addColorStop(0.28, 'rgba(0, 210, 255, 0.92)');
+          grad.addColorStop(0.6, 'rgba(0, 210, 255, 0.2)');
+          grad.addColorStop(1, 'rgba(0, 210, 255, 0)');
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, size, size);
+          return new THREE.CanvasTexture(c);
+        };
+
+        const nodeGeom = new THREE.BufferGeometry();
+        nodeGeom.setAttribute('position', new THREE.BufferAttribute(nodePositions, 3));
+        const nodeMat = new THREE.PointsMaterial({
+          map: createNodeTexture(),
+          size: isMobile ? 0.15 : 0.17,
+          transparent: true,
+          opacity: isMobile ? 0.65 : 0.88,
+          blending: THREE.AdditiveBlending,
+          depthWrite: false,
+        });
+        const nodePoints = new THREE.Points(nodeGeom, nodeMat);
+        networkGroup.add(nodePoints);
+
+        // Buffers pre-assignats per a les línies (sense crear objectes per frame)
+        const maxPairs = (NODE_COUNT * (NODE_COUNT - 1)) / 2;
+        const linePositions = new Float32Array(maxPairs * 6);
+        const lineColors = new Float32Array(maxPairs * 6);
+        const lineGeom = new THREE.BufferGeometry();
+        lineGeom.setAttribute('position', new THREE.BufferAttribute(linePositions, 3));
+        lineGeom.setAttribute('color', new THREE.BufferAttribute(lineColors, 3));
+
+        const lineMat = new THREE.LineBasicMaterial({
+          vertexColors: true,
+          transparent: true,
+          opacity: isMobile ? 0.34 : 0.52,
+          blending: THREE.AdditiveBlending,
+          depthWrite: false,
+        });
+        const lineMesh = new THREE.LineSegments(lineGeom, lineMat);
+        networkGroup.add(lineMesh);
+
+        // Estats objectiu per a cada secció (Hero, Sobre mi, Projectes, Certificacions, Competències, Contacte)
+        const sectionTargets = [
+          { x: 2.0, y: 0.05, z: 0.0, scale: 1.04, rx: 0.12, ry: 0.0 },
+          { x: -1.85, y: 0.18, z: -0.5, scale: 0.92, rx: 0.32, ry: 0.85 },
+          { x: 1.65, y: -0.08, z: 0.5, scale: 1.1, rx: -0.18, ry: 1.8 },
+          { x: -1.65, y: 0.0, z: -0.2, scale: 0.96, rx: 0.45, ry: 2.7 },
+          { x: 0.0, y: 0.15, z: -1.25, scale: 1.18, rx: 0.16, ry: 3.6 },
+          { x: 0.0, y: -0.08, z: -0.45, scale: 0.95, rx: -0.14, ry: 4.45 },
+        ];
+
+        // Parallax suau del ratolí
+        const mouse = { tx: 0, ty: 0, x: 0, y: 0 };
+        window.addEventListener(
+          'pointermove',
+          (e) => {
+            if (e.pointerType === 'touch') return;
+            mouse.tx = (e.clientX / window.innerWidth) * 2 - 1;
+            mouse.ty = (e.clientY / window.innerHeight) * 2 - 1;
+          },
+          { passive: true }
+        );
+
+        // Estat actual suavitzat per interpolació lineal
+        const state = {
+          x: isMobile ? 0 : sectionTargets[0].x,
+          y: sectionTargets[0].y,
+          z: sectionTargets[0].z,
+          scale: isMobile ? 0.72 : sectionTargets[0].scale,
+          rx: sectionTargets[0].rx,
+          ry: sectionTargets[0].ry,
+        };
+
+        // Actualització de posicions i connexions de nodes
+        const updateNetwork = (elapsed) => {
+          const posAttr = nodeGeom.attributes.position;
+          const p = posAttr.array;
+
+          for (let i = 0; i < NODE_COUNT; i++) {
+            const n = nodes[i];
+            const t = elapsed * n.speed + n.phase;
+            p[i * 3] = n.baseX + Math.sin(t) * n.amp;
+            p[i * 3 + 1] = n.baseY + Math.cos(t * 0.85) * n.amp;
+            p[i * 3 + 2] = n.baseZ + Math.sin(t * 0.65) * n.amp;
+          }
+          posAttr.needsUpdate = true;
+
+          // Actualitza línies entre nodes propers
+          let offset = 0;
+          let vertexCount = 0;
+          const maxFloats = linePositions.length;
+
+          for (let i = 0; i < NODE_COUNT; i++) {
+            const ax = p[i * 3];
+            const ay = p[i * 3 + 1];
+            const az = p[i * 3 + 2];
+
+            for (let j = i + 1; j < NODE_COUNT; j++) {
+              const bx = p[j * 3];
+              const by = p[j * 3 + 1];
+              const bz = p[j * 3 + 2];
+
+              const dx = ax - bx;
+              const dy = ay - by;
+              const dz = az - bz;
+              const dSq = dx * dx + dy * dy + dz * dz;
+
+              if (dSq < LINK_DIST_SQ && offset + 6 <= maxFloats) {
+                const intensity = 1 - Math.sqrt(dSq) / LINK_DIST;
+                // Color cian (#00d2ff) escalat per proximitat
+                const r = 0.0;
+                const g = 0.82 * intensity;
+                const b = 1.0 * intensity;
+
+                linePositions[offset] = ax;
+                linePositions[offset + 1] = ay;
+                linePositions[offset + 2] = az;
+                linePositions[offset + 3] = bx;
+                linePositions[offset + 4] = by;
+                linePositions[offset + 5] = bz;
+
+                lineColors[offset] = r;
+                lineColors[offset + 1] = g;
+                lineColors[offset + 2] = b;
+                lineColors[offset + 3] = r;
+                lineColors[offset + 4] = g;
+                lineColors[offset + 5] = b;
+
+                offset += 6;
+                vertexCount += 2;
+              }
+            }
+          }
+
+          lineGeom.setDrawRange(0, vertexCount);
+          lineGeom.attributes.position.needsUpdate = true;
+          lineGeom.attributes.color.needsUpdate = true;
+        };
+
+        // Primer render immediat
+        updateNetwork(0);
+
+        const renderFrame = (elapsed, dt) => {
+          const target = sectionTargets[activeSceneIndex] || sectionTargets[0];
+          const lerpFactor = Math.min(1, dt * 2.6);
+
+          mouse.x += (mouse.tx - mouse.x) * Math.min(1, dt * 4.0);
+          mouse.y += (mouse.ty - mouse.y) * Math.min(1, dt * 4.0);
+
+          const targetX = isMobile ? 0 : target.x;
+          const targetY = isMobile ? 0.25 : target.y;
+          const targetScale = isMobile ? target.scale * 0.72 : target.scale;
+
+          state.x += (targetX - state.x) * lerpFactor;
+          state.y += (targetY - state.y) * lerpFactor;
+          state.z += (target.z - state.z) * lerpFactor;
+          state.scale += (targetScale - state.scale) * lerpFactor;
+          state.rx += (target.rx - state.rx) * lerpFactor;
+          state.ry += (target.ry - state.ry) * lerpFactor;
+
+          networkGroup.position.set(
+            state.x + mouse.x * (isMobile ? 0 : 0.35),
+            state.y - mouse.y * (isMobile ? 0 : 0.24),
+            state.z
+          );
+          networkGroup.scale.setScalar(state.scale);
+          networkGroup.rotation.x = state.rx + mouse.y * 0.14;
+          networkGroup.rotation.y = state.ry + elapsed * 0.048 + mouse.x * 0.18;
+
+          // Rotació contrària subtil del nucli i l'anell
+          coreWireframe.rotation.y = -elapsed * 0.065;
+          coreWireframe.rotation.x = elapsed * 0.032;
+          orbitalRing.rotation.z = -Math.PI * 0.12 + elapsed * 0.04;
+
+          renderer.render(scene, camera);
+        };
+
+        // Gestió de redimensionat (resize)
+        const handleResize = () => {
+          width = window.innerWidth;
+          height = window.innerHeight;
+          isMobile = width < 820;
+
+          camera.aspect = width / height;
+          camera.position.z = isMobile ? 8.6 : 7.2;
+          camera.updateProjectionMatrix();
+
+          icoMat.opacity = isMobile ? 0.1 : 0.15;
+          ringMat.opacity = isMobile ? 0.08 : 0.12;
+          nodeMat.opacity = isMobile ? 0.65 : 0.88;
+          lineMat.opacity = isMobile ? 0.34 : 0.52;
+
+          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+          renderer.setSize(width, height, false);
+
+          if (prefersReducedMotion) renderFrame(0, 1);
+        };
+        window.addEventListener('resize', handleResize);
+
+        // Si l'usuari prefereix moviment reduït, dibuixem un únic fotograma estàtic
+        if (prefersReducedMotion) {
+          renderFrame(0, 1);
+          return;
+        }
+
+        // Bucle principal amb pausa automàtica quan la pestanya no és visible
+        let rafId = null;
+        let lastTime = performance.now();
+        let elapsedTime = 0;
+        let isRunning = true;
+
+        const animate = (now) => {
+          if (!isRunning) return;
+          const dt = Math.min((now - lastTime) / 1000, 0.05);
+          lastTime = now;
+          elapsedTime += dt;
+
+          updateNetwork(elapsedTime);
+          renderFrame(elapsedTime, dt);
+
+          rafId = requestAnimationFrame(animate);
+        };
+
+        const startLoop = () => {
+          if (isRunning && rafId !== null) return;
+          isRunning = true;
+          lastTime = performance.now();
+          rafId = requestAnimationFrame(animate);
+        };
+
+        const stopLoop = () => {
+          isRunning = false;
+          if (rafId !== null) {
+            cancelAnimationFrame(rafId);
+            rafId = null;
+          }
+        };
+
+        document.addEventListener('visibilitychange', () => {
+          if (document.hidden) stopLoop();
+          else startLoop();
+        });
+
+        canvas.addEventListener('webglcontextlost', (e) => {
+          e.preventDefault();
+          stopLoop();
+        });
+
+        canvas.addEventListener('webglcontextrestored', () => {
+          startLoop();
+        });
+
+        rafId = requestAnimationFrame(animate);
+      };
+
+      startThreeWhenReady();
     });
-    hosts.forEach(h => { h.rotation.x = h.rotation.y = still ? .5 : t * .0004; });
-    packet.visible = link > .95 && !still;
-    packet.position.lerpVectors(A, B, (Math.sin(t * .0015) + 1) / 2); // anada i tornada
-    renderer.render(scene, camera);
-  }
-
-  const loop = t => { render(t); frame = requestAnimationFrame(loop); };
-  const start = () => { cancelAnimationFrame(frame); if (!still && !document.hidden) frame = requestAnimationFrame(loop); };
-
-  addEventListener('resize', () => { resize(); render(performance.now()); });
-  addEventListener('pointermove', e => {
-    if (still || e.pointerType === 'touch') return;
-    mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5;
-  });
-  addEventListener('scroll', () => { if (still) render(); }, { passive: true });
-  document.addEventListener('visibilitychange', start); // pausa en pestanyes ocultes
-
-  resize(); render(); start();
-})();
-</script>
+  </script>
 </body>
 </html>
