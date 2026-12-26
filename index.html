@@ -18,7 +18,13 @@
   .wrap{width:min(1120px,100% - 40px);margin:auto}
 
   nav{position:fixed;top:0;left:0;right:0;z-index:2;background:rgba(10,10,12,.7);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-  nav .wrap{display:flex;gap:28px;overflow-x:auto;padding:16px 0;white-space:nowrap}
+  nav .wrap{display:flex;align-items:center;gap:16px;padding:12px 0}
+  .links{display:flex;gap:28px;overflow-x:auto;white-space:nowrap;padding:4px 0;min-width:0}
+  .langs{display:flex;gap:6px;margin-left:auto}
+  .langs button{display:flex;padding:3px;background:none;border:1px solid transparent;border-radius:6px;cursor:pointer;opacity:.55;transition:opacity .2s,border-color .2s}
+  .langs svg{width:28px;height:17px;border-radius:3px}
+  .langs button:hover,.langs button[aria-pressed=true]{opacity:1}
+  .langs button[aria-pressed=true]{border-color:var(--accent)}
   nav a{color:var(--muted);text-decoration:none;font-size:.95rem;transition:color .2s}
   nav a:hover,nav a[aria-current]{color:var(--text)}
 
@@ -56,7 +62,8 @@
 
   @media (max-width:760px){
     canvas{opacity:.35}
-    nav .wrap{gap:18px}
+    .links{gap:18px}
+    .langs svg{width:24px;height:15px}
     section{min-height:auto;padding:80px 0}
     #sobre-mi{min-height:100svh}
   }
@@ -66,13 +73,13 @@
 <body>
 <canvas id="scene" aria-hidden="true"></canvas>
 
-<nav aria-label="Navegació principal"><div class="wrap">
+<nav aria-label="Navegació principal"><div class="wrap"><div class="links">
   <a href="#sobre-mi">Sobre mi</a>
   <a href="#projectes">Projectes</a>
   <a href="#certificacions">Certificacions</a>
   <a href="#competencies">Competències</a>
   <a href="#contacte">Contacte</a>
-</div></nav>
+</div><div class="langs"><button type="button" data-lang="ca" lang="ca" aria-label="Català" title="Català"><svg viewBox="0 0 60 36" aria-hidden="true"><path fill="#fcdd09" d="M0 0h60v36H0z"/><path stroke="#da121a" stroke-width="4" d="M0 6h60M0 14h60M0 22h60M0 30h60"/></svg></button><button type="button" data-lang="es" lang="es" aria-label="Español" title="Español"><svg viewBox="0 0 60 36" aria-hidden="true"><path fill="#aa151b" d="M0 0h60v36H0z"/><path fill="#f1bf00" d="M0 9h60v18H0z"/></svg></button><button type="button" data-lang="en" lang="en" aria-label="English" title="English"><svg viewBox="0 0 60 36" aria-hidden="true"><path fill="#012169" d="M0 0h60v36H0z"/><path stroke="#fff" stroke-width="8" d="M0 0l60 36M60 0L0 36"/><path stroke="#c8102e" stroke-width="3" d="M0 0l60 36M60 0L0 36"/><path stroke="#fff" stroke-width="12" d="M30 0v36M0 18h60"/><path stroke="#c8102e" stroke-width="7" d="M30 0v36M0 18h60"/></svg></button></div></div></nav>
 
 <main>
   <section id="sobre-mi"><div class="wrap">
@@ -140,15 +147,46 @@
 <div id="toast" role="status" aria-live="polite"></div>
 
 <script>
+// Idiomes: [català, español, english]
+const T = [["Sobre mi","Sobre mí","About me"],["Projectes","Proyectos","Projects"],["Certificacions","Certificaciones","Certifications"],["Competències","Competencias","Skills"],["Contacte","Contacto","Contact"],["Estudiant de primer de CFGM Sistemes Microinformàtics i Xarxes","Estudiante de primero de CFGM Sistemas Microinformáticos y Redes","First-year vocational student in Microcomputer Systems and Networks"],["Estudio a Monlau Formació Professional. M’agrada entendre per què falla una cosa i aprendre eines noves pel meu compte. Aquí hi trobaràs els projectes que vaig fent.","Estudio en Monlau Formación Profesional. Me gusta entender por qué falla algo y aprender herramientas nuevas por mi cuenta. Aquí encontrarás los proyectos que voy haciendo.","I study at Monlau Vocational Training. I like understanding why something fails and learning new tools on my own. Here you’ll find the projects I’m working on."],["Error de connexió entre dos equips a Packet Tracer","Error de conexión entre dos equipos en Packet Tracer","Connection error between two computers in Packet Tracer"],["Projecte de classe / Xarxes / Packet Tracer","Proyecto de clase / Redes / Packet Tracer","Class project / Networking / Packet Tracer"],["Problema","Problema","Problem"],["Dos equips d’una xarxa simulada no es podien comunicar entre ells.","Dos equipos de una red simulada no podían comunicarse entre sí.","Two computers on a simulated network couldn’t communicate with each other."],["Com ho vaig investigar","Cómo lo investigué","How I investigated it"],["Vaig revisar les adreces IP i les màscares de cada equip i vaig provar la connexió amb","Revisé las direcciones IP y las máscaras de cada equipo y probé la conexión con","I checked the IP addresses and subnet masks on each computer and tested the connection with"],["Solució","Solución","Solution"],["Vaig veure que la configuració de la subxarxa era incorrecta i la vaig corregir.","Vi que la configuración de la subred era incorrecta y la corregí.","I found that the subnet configuration was wrong and fixed it."],["Resultat","Resultado","Result"],["Els dos equips es van poder comunicar correctament.","Los dos equipos pudieron comunicarse correctamente.","The two computers were able to communicate correctly."],["Jocs creats amb IA: una escena de Doomsday","Juegos creados con IA: una escena de Doomsday","AI-made games: a scene from Doomsday"],["Projecte amb IA / Videojocs","Proyecto con IA / Videojuegos","AI project / Video games"],["He fet un projecte amb les IA més populars: crear un joc ambientat en una escena de la pel·lícula Doomsday.","He hecho un proyecto con las IA más populares: crear un juego ambientado en una escena de la película Doomsday.","I did a project with the most popular AIs: creating a game set in a scene from the film Doomsday."],["Els jocs encara estan força verds, perquè estan fets amb les versions gratuïtes de les IA.","Los juegos todavía están bastante verdes, porque están hechos con las versiones gratuitas de las IA.","The games are still pretty rough, because they were made with the free versions of the AIs."],["Veure el repositori a GitHub","Ver el repositorio en GitHub","View the repository on GitHub"],["Introducció a Cisco Packet Tracer","Introducción a Cisco Packet Tracer","Introduction to Cisco Packet Tracer"],["Cisco Networking Academy, 22 de setembre de 2026","Cisco Networking Academy, 22 de septiembre de 2026","Cisco Networking Academy, 22 September 2026"],["Certificat obtingut per completar amb èxit el curs d’introducció a Cisco Packet Tracer, ofert per Networking Academy a través del programa Cisco Networking Academy.","Certificado obtenido al completar con éxito el curso de introducción a Cisco Packet Tracer, ofrecido por Networking Academy a través del programa Cisco Networking Academy.","Certificate awarded for successfully completing the introductory Cisco Packet Tracer course, offered by Networking Academy through the Cisco Networking Academy program."],["Identificador del certificat","Identificador del certificado","Certificate ID"],["Veure el certificat (PDF)","Ver el certificado (PDF)","View the certificate (PDF)"],["Competències tècniques","Competencias técnicas","Technical skills"],["Packet Tracer: configuració bàsica de xarxes","Packet Tracer: configuración básica de redes","Packet Tracer: basic network configuration"],["Muntatge i configuració d’ordinadors","Montaje y configuración de ordenadores","PC assembly and setup"],["Windows i màquines virtuals","Windows y máquinas virtuales","Windows and virtual machines"],["Python bàsic amb Visual Studio Code","Python básico con Visual Studio Code","Basic Python with Visual Studio Code"],["Moodle i Odoo (entorn acadèmic)","Moodle y Odoo (entorno académico)","Moodle and Odoo (academic environment)"],["Microsoft Word, Excel i PowerPoint","Microsoft Word, Excel y PowerPoint","Microsoft Word, Excel and PowerPoint"],["Copiar el correu","Copiar el correo","Copy email"],["Portafoli en construcció: aniré afegint-hi projectes.","Portafolio en construcción: iré añadiendo proyectos.","Portfolio under construction: I’ll keep adding projects."]];
+const UI = {
+  ca: { title: 'Portafoli tècnic', nav: 'Navegació principal', ok: 'Correu copiat', ko: 'No s’ha pogut copiar. Selecciona el correu manualment.' },
+  es: { title: 'Portafolio técnico', nav: 'Navegación principal', ok: 'Correo copiado', ko: 'No se ha podido copiar. Selecciona el correo manualmente.' },
+  en: { title: 'Tech portfolio', nav: 'Main navigation', ok: 'Email copied', ko: 'Couldn’t copy. Please select the email manually.' }
+};
+let lang = 'ca';
+// Guardem cada text original en català per poder canviar d'idioma tantes vegades com calgui
+const byText = new Map(T.map(t => [t[0], t]));
+const texts = [], walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+for (let n; (n = walker.nextNode());) {
+  const key = n.nodeValue.trim();
+  if (byText.has(key)) texts.push([n, n.nodeValue, key]);
+}
+const langButtons = document.querySelectorAll('[data-lang]');
+function setLang(code) {
+  lang = UI[code] ? code : 'ca';
+  const i = ['ca', 'es', 'en'].indexOf(lang);
+  texts.forEach(([n, original, key]) => n.nodeValue = original.replace(key, byText.get(key)[i]));
+  document.documentElement.lang = lang;
+  document.title = 'Leo Paolo Beltran – ' + UI[lang].title;
+  document.querySelector('nav').setAttribute('aria-label', UI[lang].nav);
+  langButtons.forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
+  try { localStorage.setItem('lang', lang); } catch {}
+}
+langButtons.forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
+let saved;
+try { saved = localStorage.getItem('lang'); } catch {}
+setLang(saved || 'ca');
+
 // Copiar el correu, amb alternativa si el navegador no ho permet
 const toast = document.getElementById('toast');
 let timer;
 document.getElementById('copy').addEventListener('click', async () => {
   try {
     await navigator.clipboard.writeText('leopaolobelroj@campus.monlau.com');
-    toast.textContent = 'Correu copiat';
+    toast.textContent = UI[lang].ok;
   } catch {
-    toast.textContent = 'No s’ha pogut copiar. Selecciona el correu manualment.';
+    toast.textContent = UI[lang].ko;
   }
   toast.classList.add('show');
   clearTimeout(timer);
