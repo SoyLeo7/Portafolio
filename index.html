@@ -1,443 +1,304 @@
 <!DOCTYPE html>
 <html lang="ca">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Portafolio | Leo Paolo Beltran</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leo Paolo Beltran – Portafoli tècnic</title>
+<meta name="description" content="Portafoli tècnic de Leo Paolo Beltran, estudiant de CFGM Sistemes Microinformàtics i Xarxes a Monlau.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#0a0a0c;--text:#f4f4f6;--muted:#8e8e93;--accent:#00d2ff;--line:rgba(244,244,246,.1);--mono:"JetBrains Mono",monospace}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:80px}
+  body{background:var(--bg);color:var(--text);font:400 1.05rem/1.65 "Space Grotesk",system-ui,sans-serif}
+  canvas{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+  a{color:var(--accent);text-underline-offset:4px}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+  .wrap{width:min(1120px,100% - 40px);margin:auto}
 
-  <!-- Tipografías -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@300;500;700&display=swap" rel="stylesheet">
+  nav{position:fixed;top:0;left:0;right:0;z-index:2;background:rgba(10,10,12,.7);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;gap:16px;padding:12px 0}
+  .links{display:flex;gap:28px;overflow-x:auto;white-space:nowrap;padding:4px 0;min-width:0}
+  .langs{display:flex;gap:6px;margin-left:auto}
+  .langs button{display:flex;padding:3px;background:none;border:1px solid transparent;border-radius:6px;cursor:pointer;opacity:.55;transition:opacity .2s,border-color .2s}
+  .langs svg{width:28px;height:17px;border-radius:3px}
+  .langs button:hover,.langs button[aria-pressed=true]{opacity:1}
+  .langs button[aria-pressed=true]{border-color:var(--accent)}
+  nav a{color:var(--muted);text-decoration:none;font-size:.95rem;transition:color .2s}
+  nav a:hover,nav a[aria-current]{color:var(--text)}
 
-  <!-- Three.js vía CDN (build global) -->
-  <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
+  section{min-height:80vh;display:flex;flex-direction:column;justify-content:center;padding:96px 0}
+  section>.wrap>*{max-width:640px}
+  h1{font-size:clamp(3rem,9vw,6rem);line-height:.98;letter-spacing:-.04em;margin-bottom:28px}
+  h2{font-size:clamp(1.8rem,4vw,2.6rem);letter-spacing:-.02em;margin-bottom:28px}
+  h3{font-size:1.3rem;line-height:1.35;margin-bottom:8px}
+  .lead{font-size:1.25rem;margin-bottom:16px}
+  .muted{color:var(--muted)}
+  .mono{font-family:var(--mono);font-size:.82rem;overflow-wrap:anywhere}
 
-  <style>
-    :root {
-      --bg: #0a0a0c;
-      --text: #f4f4f6;
-      --text-secondary: #8e8e93;
-      --accent: #00d2ff;
-      --glass: rgba(255, 255, 255, 0.04);
-      --glass-border: rgba(255, 255, 255, 0.1);
-      --mono: 'JetBrains Mono', monospace;
-      --sans: 'Inter', sans-serif;
-      --display: 'Space Grotesk', sans-serif;
-    }
+  .glass{background:rgba(18,18,22,.55);border:1px solid var(--line);border-radius:14px;padding:clamp(22px,4vw,36px);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:border-color .3s,transform .3s}
+  .glass:hover{border-color:rgba(0,210,255,.4);transform:translateY(-3px)}
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+  /* El cas pràctic és una seqüència real: es mostra com a línia de temps */
+  ol{list-style:none;margin-top:28px}
+  ol li{position:relative;padding:0 0 22px 28px;border-left:1px solid var(--line)}
+  ol li:last-child{padding-bottom:0;border-color:transparent}
+  ol li::before{content:"";position:absolute;left:-5px;top:8px;width:9px;height:9px;border-radius:50%;background:var(--bg);border:1px solid var(--accent)}
+  ol li:last-child::before{background:var(--accent)}
+  ol strong{display:block;font-weight:500}
 
-    html { scroll-behavior: smooth; }
+  ul.skills{list-style:none}
+  .skills li{padding:14px 0;border-bottom:1px solid var(--line);transition:padding .25s,color .25s}
+  .skills li:hover{padding-left:10px;color:var(--accent)}
 
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: var(--sans);
-      line-height: 1.6;
-      overflow-x: hidden;
-    }
+  .btn{display:inline-block;font:500 1rem "Space Grotesk",sans-serif;color:var(--text);background:transparent;border:1px solid var(--line);border-radius:8px;padding:11px 20px;cursor:pointer;text-decoration:none;transition:border-color .2s,background .2s,transform .1s}
+  .btn:hover{border-color:var(--accent);background:rgba(0,210,255,.08)}
+  .btn:active{transform:scale(.97)}
+  .email{display:block;margin:12px 0 20px;font-size:.9rem}
+  footer{padding:32px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+  #toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--text);color:var(--bg);padding:10px 18px;border-radius:8px;transition:.3s;z-index:3;width:max-content;max-width:90vw}
+  #toast.show{opacity:1;transform:translate(-50%,0)}
 
-    /* Lienzo 3D de fondo */
-    canvas#bg-canvas {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      z-index: -1;
-      pointer-events: none;
-    }
-
-    a {
-      color: var(--accent);
-      text-decoration: none;
-      transition: opacity 0.2s ease;
-    }
-
-    a:hover { opacity: 0.8; }
-
-    /* Navegación */
-    .nav {
-      display: flex;
-      justify-content: flex-end;
-      gap: 2rem;
-      padding: 1.5rem;
-      max-width: 800px;
-      margin: 0 auto;
-      position: relative;
-      z-index: 10;
-    }
-
-    .nav a {
-      color: var(--text-secondary);
-      font-size: 0.85rem;
-      font-family: var(--mono);
-    }
-
-    .nav a:hover { color: var(--accent); }
-
-    /* Contenedor principal */
-    .container {
-      max-width: 800px;
-      margin: 0 auto;
-      padding: 5rem 1.5rem 3rem;
-      position: relative;
-      z-index: 1;
-    }
-
-    /* Encabezado */
-    header {
-      text-align: center;
-      padding: 4rem 0 2rem;
-    }
-
-    h1 {
-      font-family: var(--display);
-      font-weight: 500;
-      font-size: clamp(2rem, 6vw, 3.5rem);
-      letter-spacing: -0.02em;
-      margin-bottom: 0.5rem;
-    }
-
-    h2 {
-      font-family: var(--display);
-      font-weight: 500;
-      font-size: clamp(1.5rem, 4vw, 2rem);
-      margin: 3rem 0 1rem;
-    }
-
-    p {
-      margin-bottom: 1rem;
-      color: var(--text-secondary);
-      font-size: 1.05rem;
-    }
-
-    /* Etiquetas técnicas */
-    .tag {
-      font-family: var(--mono);
-      font-size: 0.8rem;
-      color: var(--accent);
-      background: rgba(0, 210, 255, 0.1);
-      padding: 0.2rem 0.55rem;
-      border-radius: 4px;
-      border: 1px solid rgba(0, 210, 255, 0.2);
-      display: inline-block;
-      margin-bottom: 0.5rem;
-    }
-
-    /* Glassmorphism */
-    .glass {
-      background: var(--glass);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid var(--glass-border);
-      border-radius: 18px;
-      padding: 2.5rem;
-      margin: 2.5rem 0;
-      transition: transform 0.3s ease, border-color 0.3s ease;
-    }
-
-    .glass:hover {
-      border-color: var(--accent);
-    }
-
-    /* Grid de habilidades */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 1.25rem;
-      margin: 1.5rem 0;
-    }
-
-    .skill-card {
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--glass-border);
-      padding: 1.5rem;
-      border-radius: 12px;
-      font-size: 0.9rem;
-      color: var(--text-secondary);
-    }
-
-    /* Botones */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      background: var(--glass);
-      border: 1px solid var(--glass-border);
-      color: var(--text);
-      padding: 0.75rem 1.3rem;
-      border-radius: 8px;
-      font-family: var(--mono);
-      font-size: 0.85rem;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .btn:hover {
-      background: var(--accent);
-      color: #000;
-      border-color: var(--accent);
-    }
-
-    /* Footer */
-    footer {
-      text-align: center;
-      margin: 5rem 0 2rem;
-      padding-top: 2rem;
-      border-top: 1px solid var(--glass-border);
-      color: var(--text-secondary);
-      font-size: 0.8rem;
-      font-family: var(--mono);
-    }
-
-    /* Responsive */
-    @media (max-width: 640px) {
-      .container { padding: 3.5rem 1rem 2rem; }
-      .nav { padding: 1rem; flex-direction: column; align-items: flex-start; gap: 1rem; }
-      .glass { padding: 1.75rem; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
-    }
-  </style>
+  @media (max-width:760px){
+    canvas{opacity:.35}
+    .links{gap:18px}
+    .langs svg{width:24px;height:15px}
+    section{min-height:auto;padding:80px 0}
+    #sobre-mi{min-height:100svh}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
 </head>
 <body>
+<canvas id="scene" aria-hidden="true"></canvas>
 
-  <!-- Lienzo 3D -->
-  <canvas id="bg-canvas"></canvas>
+<nav aria-label="Navegació principal"><div class="wrap"><div class="links">
+  <a href="#sobre-mi">Sobre mi</a>
+  <a href="#projectes">Projectes</a>
+  <a href="#certificacions">Certificacions</a>
+  <a href="#competencies">Competències</a>
+  <a href="#contacte">Contacte</a>
+</div><div class="langs"><button type="button" data-lang="ca" lang="ca" aria-label="Català" title="Català"><svg viewBox="0 0 60 36" aria-hidden="true"><path fill="#fcdd09" d="M0 0h60v36H0z"/><path stroke="#da121a" stroke-width="4" d="M0 6h60M0 14h60M0 22h60M0 30h60"/></svg></button><button type="button" data-lang="es" lang="es" aria-label="Español" title="Español"><svg viewBox="0 0 60 36" aria-hidden="true"><path fill="#aa151b" d="M0 0h60v36H0z"/><path fill="#f1bf00" d="M0 9h60v18H0z"/></svg></button><button type="button" data-lang="en" lang="en" aria-label="English" title="English"><svg viewBox="0 0 60 36" aria-hidden="true"><path fill="#012169" d="M0 0h60v36H0z"/><path stroke="#fff" stroke-width="8" d="M0 0l60 36M60 0L0 36"/><path stroke="#c8102e" stroke-width="3" d="M0 0l60 36M60 0L0 36"/><path stroke="#fff" stroke-width="12" d="M30 0v36M0 18h60"/><path stroke="#c8102e" stroke-width="7" d="M30 0v36M0 18h60"/></svg></button></div></div></nav>
 
-  <!-- Navegación -->
-  <nav class="nav">
-    <a href="#sobre">Sobre mí</a>
-    <a href="#projecte">Projecte</a>
-    <a href="#certificacio">Certificació</a>
-    <a href="#habilitats">Habilitats</a>
-    <a href="#contacte">Contacte</a>
-  </nav>
+<main>
+  <section id="sobre-mi"><div class="wrap">
+    <h1>Leo Paolo Beltran</h1>
+    <p class="lead">Estudiant de primer de CFGM Sistemes Microinformàtics i Xarxes</p>
+    <p class="muted">Estudio a Monlau Formació Professional. M’agrada entendre per què falla una cosa i aprendre eines noves pel meu compte. Aquí hi trobaràs els projectes que vaig fent.</p>
+  </div></section>
 
-  <div class="container">
-    <header>
-      <h1>Leo Paolo Beltran</h1>
-      <p style="font-family: var(--mono); font-size: 0.9rem; color: var(--text-secondary);">
-        Alumne de 1r grau mitjà · Sistemes Microinformàtics i Xarxes
-      </p>
-    </header>
+  <section id="projectes"><div class="wrap">
+    <h2>Projectes</h2>
+    <article class="glass">
+      <h3>Error de connexió entre dos equips a Packet Tracer</h3>
+      <p class="muted mono">Projecte de classe / Xarxes / Packet Tracer</p>
+      <ol>
+        <li><strong>Problema</strong><span class="muted">Dos equips d’una xarxa simulada no es podien comunicar entre ells.</span></li>
+        <li><strong>Com ho vaig investigar</strong><span class="muted">Vaig revisar les adreces IP i les màscares de cada equip i vaig provar la connexió amb <code class="mono">ping</code>.</span></li>
+        <li><strong>Solució</strong><span class="muted">Vaig veure que la configuració de la subxarxa era incorrecta i la vaig corregir.</span></li>
+        <li><strong>Resultat</strong><span class="muted">Els dos equips es van poder comunicar correctament.</span></li>
+      </ol>
+    </article>
+    <article class="glass" style="margin-top:24px">
+      <h3>Jocs creats amb IA: una escena de Doomsday</h3>
+      <p class="muted mono">Projecte amb IA / Videojocs</p>
+      <p style="margin:16px 0">He fet un projecte amb les IA més populars: crear un joc ambientat en una escena de la pel·lícula Doomsday.</p>
+      <p class="muted" style="margin-bottom:22px">Els jocs encara estan força verds, perquè estan fets amb les versions gratuïtes de les IA.</p>
+      <a class="btn" href="https://github.com/SoyLeo7/Video-game-Spiderman" target="_blank" rel="noopener">Veure el repositori a GitHub</a>
+    </article>
+  </div></section>
 
-    <!-- Sobre mí -->
-    <section id="sobre" class="glass">
-      <h2>Sobre mí</h2>
-      <p>
-        Sóc <strong>Leo Paolo Beltran</strong>, alumne de primer any del grau middel de
-        <strong>Sistemes Microinformàtics i Xarxes</strong> al centre <strong>Monlau</strong>.
-        M'interessa entendre els fallos tècnics a fons i aprendre noves eines per resoldre
-        problemes de xarxa i sistema.
-      </p>
-      <p>Aquest portafolio està en constante actualització.</p>
-    </section>
+  <section id="certificacions"><div class="wrap">
+    <h2>Certificacions</h2>
+    <article class="glass">
+      <h3>Introducció a Cisco Packet Tracer</h3>
+      <p class="muted">Cisco Networking Academy, 22 de setembre de 2026</p>
+      <p style="margin:16px 0">Certificat obtingut per completar amb èxit el curs d’introducció a Cisco Packet Tracer, ofert per Networking Academy a través del programa Cisco Networking Academy.</p>
+      <p class="muted">Identificador del certificat</p>
+      <p class="mono" style="margin-bottom:22px">d412f3fd-ce27-414c-a9a0-fcef80e12011</p>
+      <a class="btn" href="certificat-cisco-packet-tracer.pdf" target="_blank" rel="noopener">Veure el certificat (PDF)</a>
+    </article>
+  </div></section>
 
-    <!-- Proyecto destacado -->
-    <section id="projecte" class="glass">
-      <h2>Projecte destacat</h2>
-      <h3 style="font-family: var(--display); font-weight: 500; font-size: 1.25rem; margin-bottom: 1rem;">Resolució de fallos en Packet Tracer</h3>
-      <p>
-        Cas practical de resolució de fallos de comunicació en
-        <strong>Cisco Packet Tracer</strong>. El procés va incloure:
-      </p>
-      <ul style="margin-left: 1.5rem; margin-bottom: 1rem; color: var(--text-secondary);">
-        <li>Detecció del problema de comunicació entre dispositius.</li>
-        <li>Revisió de l'adreçament IP i màscares de subxarxa mitjançant <em>ping</em>.</li>
-        <li>Ajust final de la subxarxa per restablir la connexió.</li>
-      </ul>
-      <p>Un exercici pràctic que combina lògica de xarxes i eines de simulació real.</p>
-    </section>
+  <section id="competencies"><div class="wrap">
+    <h2>Competències tècniques</h2>
+    <ul class="skills">
+      <li>Packet Tracer: configuració bàsica de xarxes</li>
+      <li>Muntatge i configuració d’ordinadors</li>
+      <li>Windows i màquines virtuals</li>
+      <li>Python bàsic amb Visual Studio Code</li>
+      <li>Moodle i Odoo (entorn acadèmic)</li>
+      <li>Microsoft Word, Excel i PowerPoint</li>
+    </ul>
+  </div></section>
 
-    <!-- Certificación -->
-    <section id="certificacio" class="glass">
-      <h2>Certificació</h2>
-      <div style="display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem;">
-        <span class="tag">d412f3fd-ce27-414c-a9a0-fcef80e12011</span>
-        <span style="font-family: var(--mono); font-size: 0.85rem; color: var(--text-secondary);">
-          Cisco Networking Academy · Setembre 2026
-        </span>
-      </div>
-      <p>
-        Acreditació de <strong>Cisco Networking Academy</strong> en entorn
-        <strong>Packet Tracer</strong>, obtinguda el setembre de 2026.
-      </p>
-      <a href="#" class="btn" style="margin-top: 1rem;">📄 Veure document PDF</a>
-    </section>
+  <section id="contacte"><div class="wrap">
+    <h2>Contacte</h2>
+    <div class="glass">
+      <p class="muted">Barcelona</p>
+      <a class="mono email" href="mailto:leopaolobelroj@campus.monlau.com">leopaolobelroj@campus.monlau.com</a>
+      <button class="btn" type="button" id="copy">Copiar el correu</button>
+    </div>
+  </div></section>
+</main>
 
-    <!-- Habilidades -->
-    <section id="habilitats" class="glass">
-      <h2>Habilitats</h2>
-      <div class="grid">
-        <div class="skill-card">Configuració básica de xarxes</div>
-        <div class="skill-card">Montatge d'ordinadors</div>
-        <div class="skill-card">Entorns Windows i virtualització</div>
-        <div class="skill-card">Iniciació a Python (VS Code)</div>
-        <div class="skill-card">Gestió acadèmica (Moodle / Odoo)</div>
-        <div class="skill-card">Ofimàtica</div>
-      </div>
-    </section>
+<footer><div class="wrap">Portafoli en construcció: aniré afegint-hi projectes.</div></footer>
+<div id="toast" role="status" aria-live="polite"></div>
 
-    <!-- Contacto -->
-    <section id="contacte" class="glass" style="text-align: center;">
-      <h2>Contacte</h2>
-      <p>Ubicat a <strong>Barcelona</strong>.</p>
-      <p style="font-family: var(--mono); font-size: 1rem; color: var(--text); margin: 1rem 0;">
-        leopaolobelroj@campus.monlau.com
-      </p>
-      <button class="btn" id="btn-copy" onclick="copiarEmail()">📋 Copiar correu electrònic</button>
-      <p style="margin-top: 1.5rem; font-size: 0.85rem; color: var(--text-secondary);">
-        Portafolio en constante actualització · Tècnic en formació
-      </p>
-    </section>
-  </div>
+<script>
+// Idiomes: [català, español, english]
+const T = [["Sobre mi","Sobre mí","About me"],["Projectes","Proyectos","Projects"],["Certificacions","Certificaciones","Certifications"],["Competències","Competencias","Skills"],["Contacte","Contacto","Contact"],["Estudiant de primer de CFGM Sistemes Microinformàtics i Xarxes","Estudiante de primero de CFGM Sistemas Microinformáticos y Redes","First-year vocational student in Microcomputer Systems and Networks"],["Estudio a Monlau Formació Professional. M’agrada entendre per què falla una cosa i aprendre eines noves pel meu compte. Aquí hi trobaràs els projectes que vaig fent.","Estudio en Monlau Formación Profesional. Me gusta entender por qué falla algo y aprender herramientas nuevas por mi cuenta. Aquí encontrarás los proyectos que voy haciendo.","I study at Monlau Vocational Training. I like understanding why something fails and learning new tools on my own. Here you’ll find the projects I’m working on."],["Error de connexió entre dos equips a Packet Tracer","Error de conexión entre dos equipos en Packet Tracer","Connection error between two computers in Packet Tracer"],["Projecte de classe / Xarxes / Packet Tracer","Proyecto de clase / Redes / Packet Tracer","Class project / Networking / Packet Tracer"],["Problema","Problema","Problem"],["Dos equips d’una xarxa simulada no es podien comunicar entre ells.","Dos equipos de una red simulada no podían comunicarse entre sí.","Two computers on a simulated network couldn’t communicate with each other."],["Com ho vaig investigar","Cómo lo investigué","How I investigated it"],["Vaig revisar les adreces IP i les màscares de cada equip i vaig provar la connexió amb","Revisé las direcciones IP y las máscaras de cada equipo y probé la conexión con","I checked the IP addresses and subnet masks on each computer and tested the connection with"],["Solució","Solución","Solution"],["Vaig veure que la configuració de la subxarxa era incorrecta i la vaig corregir.","Vi que la configuración de la subred era incorrecta y la corregí.","I found that the subnet configuration was wrong and fixed it."],["Resultat","Resultado","Result"],["Els dos equips es van poder comunicar correctament.","Los dos equipos pudieron comunicarse correctamente.","The two computers were able to communicate correctly."],["Jocs creats amb IA: una escena de Doomsday","Juegos creados con IA: una escena de Doomsday","AI-made games: a scene from Doomsday"],["Projecte amb IA / Videojocs","Proyecto con IA / Videojuegos","AI project / Video games"],["He fet un projecte amb les IA més populars: crear un joc ambientat en una escena de la pel·lícula Doomsday.","He hecho un proyecto con las IA más populares: crear un juego ambientado en una escena de la película Doomsday.","I did a project with the most popular AIs: creating a game set in a scene from the film Doomsday."],["Els jocs encara estan força verds, perquè estan fets amb les versions gratuïtes de les IA.","Los juegos todavía están bastante verdes, porque están hechos con las versiones gratuitas de las IA.","The games are still pretty rough, because they were made with the free versions of the AIs."],["Veure el repositori a GitHub","Ver el repositorio en GitHub","View the repository on GitHub"],["Introducció a Cisco Packet Tracer","Introducción a Cisco Packet Tracer","Introduction to Cisco Packet Tracer"],["Cisco Networking Academy, 22 de setembre de 2026","Cisco Networking Academy, 22 de septiembre de 2026","Cisco Networking Academy, 22 September 2026"],["Certificat obtingut per completar amb èxit el curs d’introducció a Cisco Packet Tracer, ofert per Networking Academy a través del programa Cisco Networking Academy.","Certificado obtenido al completar con éxito el curso de introducción a Cisco Packet Tracer, ofrecido por Networking Academy a través del programa Cisco Networking Academy.","Certificate awarded for successfully completing the introductory Cisco Packet Tracer course, offered by Networking Academy through the Cisco Networking Academy program."],["Identificador del certificat","Identificador del certificado","Certificate ID"],["Veure el certificat (PDF)","Ver el certificado (PDF)","View the certificate (PDF)"],["Competències tècniques","Competencias técnicas","Technical skills"],["Packet Tracer: configuració bàsica de xarxes","Packet Tracer: configuración básica de redes","Packet Tracer: basic network configuration"],["Muntatge i configuració d’ordinadors","Montaje y configuración de ordenadores","PC assembly and setup"],["Windows i màquines virtuals","Windows y máquinas virtuales","Windows and virtual machines"],["Python bàsic amb Visual Studio Code","Python básico con Visual Studio Code","Basic Python with Visual Studio Code"],["Moodle i Odoo (entorn acadèmic)","Moodle y Odoo (entorno académico)","Moodle and Odoo (academic environment)"],["Microsoft Word, Excel i PowerPoint","Microsoft Word, Excel y PowerPoint","Microsoft Word, Excel and PowerPoint"],["Copiar el correu","Copiar el correo","Copy email"],["Portafoli en construcció: aniré afegint-hi projectes.","Portafolio en construcción: iré añadiendo proyectos.","Portfolio under construction: I’ll keep adding projects."]];
+const UI = {
+  ca: { title: 'Portafoli tècnic', nav: 'Navegació principal', ok: 'Correu copiat', ko: 'No s’ha pogut copiar. Selecciona el correu manualment.' },
+  es: { title: 'Portafolio técnico', nav: 'Navegación principal', ok: 'Correo copiado', ko: 'No se ha podido copiar. Selecciona el correo manualmente.' },
+  en: { title: 'Tech portfolio', nav: 'Main navigation', ok: 'Email copied', ko: 'Couldn’t copy. Please select the email manually.' }
+};
+let lang = 'ca';
+// Guardem cada text original en català per poder canviar d'idioma tantes vegades com calgui
+const byText = new Map(T.map(t => [t[0], t]));
+const texts = [], walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+for (let n; (n = walker.nextNode());) {
+  const key = n.nodeValue.trim();
+  if (byText.has(key)) texts.push([n, n.nodeValue, key]);
+}
+const langButtons = document.querySelectorAll('[data-lang]');
+function setLang(code) {
+  lang = UI[code] ? code : 'ca';
+  const i = ['ca', 'es', 'en'].indexOf(lang);
+  texts.forEach(([n, original, key]) => n.nodeValue = original.replace(key, byText.get(key)[i]));
+  document.documentElement.lang = lang;
+  document.title = 'Leo Paolo Beltran – ' + UI[lang].title;
+  document.querySelector('nav').setAttribute('aria-label', UI[lang].nav);
+  langButtons.forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
+  try { localStorage.setItem('lang', lang); } catch {}
+}
+langButtons.forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
+let saved;
+try { saved = localStorage.getItem('lang'); } catch {}
+setLang(saved || 'ca');
 
-  <footer>
-    Leo Paolo Beltran · Portafolio tècnic · HTML, CSS, JS i Three.js
-  </footer>
+// Copiar el correu, amb alternativa si el navegador no ho permet
+const toast = document.getElementById('toast');
+let timer;
+document.getElementById('copy').addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText('leopaolobelroj@campus.monlau.com');
+    toast.textContent = UI[lang].ok;
+  } catch {
+    toast.textContent = UI[lang].ko;
+  }
+  toast.classList.add('show');
+  clearTimeout(timer);
+  timer = setTimeout(() => toast.classList.remove('show'), 2500);
+});
 
-  <script>
-    /* =========================================
-       UTILITAT: copiar correu al portapapeles
-       ========================================= */
-    function copiarEmail() {
-      const email = 'leopaolobelroj@campus.monlau.com';
-      navigator.clipboard.writeText(email).then(() => {
-        const btn = document.getElementById('btn-copy');
-        const originalText = btn.textContent;
-        const originalBg = btn.style.background;
-        const originalBorder = btn.style.borderColor;
-        const originalColor = btn.style.color;
+// Secció activa al menú
+const links = [...document.querySelectorAll('nav a')];
+const spy = new IntersectionObserver(entries => entries.forEach(e => {
+  if (!e.isIntersecting) return;
+  links.forEach(a => a.hash === '#' + e.target.id
+    ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+}), { rootMargin: '-45% 0px -50% 0px' });
+document.querySelectorAll('section').forEach(s => spy.observe(s));
+</script>
 
-        btn.textContent = 'Copiat!';
-        btn.style.background = '#10b981';
-        btn.style.borderColor = '#10b981';
-        btn.style.color = '#000';
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+/* Escena 3D: una xarxa amb un enllaç trencat entre dos equips.
+   En arribar a "Projectes", l'enllaç es repara i hi circulen paquets (el ping). */
+(() => {
+  if (!window.THREE) return; // sense CDN, la pàgina continua funcionant
+  let renderer;
+  try {
+    renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('scene'), antialias: true, alpha: true });
+  } catch { return; } // sense WebGL
 
-        setTimeout(() => {
-          btn.textContent = originalText;
-          btn.style.background = originalBg;
-          btn.style.borderColor = originalBorder;
-          btn.style.color = originalColor;
-        }, 1500);
-      }).catch(err => {
-        console.error('No s\'ha pogut copiar el correu:', err);
-      });
-    }
+  const CYAN = 0x00d2ff, GREY = 0x8e8e93, V = THREE.Vector3;
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(50, 1, .1, 100);
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const root = new THREE.Group(), cloud = new THREE.Group();
+  root.add(cloud); scene.add(root);
 
-    /* =========================================
-       ESCENA 3D: XARXA DE NODOS (Three.js)
-       ========================================= */
-    (function () {
-      const canvas = document.getElementById('bg-canvas');
-      const scene = new THREE.Scene();
+  const lineMat = (color, opacity) => new THREE.LineBasicMaterial({ color, opacity, transparent: true });
+  const geo = pts => new THREE.BufferGeometry().setFromPoints(pts);
 
-      const camera = new THREE.PerspectiveCamera(
-        60,
-        window.innerWidth / window.innerHeight,
-        0.1,
-        100
-      );
-      camera.position.z = 7;
+  // Nodes repartits uniformement sobre una esfera (espiral de Fibonacci)
+  const N = 70, nodes = [];
+  for (let i = 0; i < N; i++) {
+    const y = 1 - (i / (N - 1)) * 2, r = Math.sqrt(1 - y * y), a = i * 2.39996;
+    nodes.push(new V(Math.cos(a) * r, y, Math.sin(a) * r).multiplyScalar(2.6));
+  }
+  const edges = [];
+  nodes.forEach((p, i) => nodes.slice(i + 1).forEach(q => { if (p.distanceTo(q) < 1.15) edges.push(p, q); }));
+  cloud.add(new THREE.LineSegments(geo(edges), lineMat(GREY, .18)));
+  cloud.add(new THREE.Points(geo(nodes), new THREE.PointsMaterial({ color: GREY, size: .06 })));
 
-      const renderer = new THREE.WebGLRenderer({
-        canvas,
-        alpha: true,
-        antialias: true
-      });
-      renderer.setSize(window.innerWidth, window.innerHeight);
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  // Els dos equips protagonistes i el seu enllaç (dues meitats)
+  const A = new V(-1.3, -.45, 1), B = new V(1.3, .45, 1);
+  const box = new THREE.EdgesGeometry(new THREE.BoxGeometry(.34, .34, .34));
+  const hosts = [A, B].map(p => {
+    const h = new THREE.LineSegments(box, lineMat(CYAN, 1));
+    h.position.copy(p); root.add(h); return h;
+  });
+  const halves = [A, B].map(p => {
+    const l = new THREE.Line(geo([p, p]), lineMat(CYAN, .8));
+    root.add(l); return l;
+  });
+  const packet = new THREE.Mesh(new THREE.SphereGeometry(.07, 12, 12), new THREE.MeshBasicMaterial({ color: CYAN }));
+  root.add(packet);
 
-      const group = new THREE.Group();
-      scene.add(group);
+  let mx = 0, my = 0, progress = 0, link = 0, baseScale = 1, baseX = 0, frame;
+  const projects = document.getElementById('projectes');
 
-      // Quantitat de nodos adaptativa
-      const nodeCount = window.innerWidth < 768 ? 14 : 24;
-      const nodes = [];
-      const geometry = new THREE.SphereGeometry(0.045, 7, 7);
-      const material = new THREE.MeshBasicMaterial({ color: 0x00d2ff });
+  function resize() {
+    const w = innerWidth, h = innerHeight, mobile = w <= 760;
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h; camera.position.z = 9; camera.updateProjectionMatrix();
+    baseX = mobile ? 0 : Math.min(camera.aspect * 1.9, 3.2); // a la dreta en escriptori
+    baseScale = mobile ? Math.min(1, camera.aspect * 1.4) : 1;
+  }
 
-      for (let i = 0; i < nodeCount; i++) {
-        const node = new THREE.Mesh(geometry, material);
-        node.position.set(
-          (Math.random() - 0.5) * 11,
-          (Math.random() - 0.5) * 11,
-          (Math.random() - 0.5) * 11
-        );
-        group.add(node);
-        nodes.push({ mesh: node, pos: node.position.clone() });
-      }
+  function render(t = 0) {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    const k = still ? 1 : .06;
+    progress += ((max > 0 ? scrollY / max : 0) - progress) * k;
+    const fixed = projects.getBoundingClientRect().top < innerHeight * .5 ? 1 : 0;
+    link += (fixed - link) * k;
 
-      // Líneas entre nodos propers (topologia abstracta)
-      const positions = [];
-      const threshold = 3.4;
-      for (let i = 0; i < nodeCount; i++) {
-        for (let j = i + 1; j < nodeCount; j++) {
-          const d = nodes[i].pos.distanceTo(nodes[j].pos);
-          if (d < threshold) {
-            positions.push(nodes[i].pos.x, nodes[i].pos.y, nodes[i].pos.z);
-            positions.push(nodes[j].pos.x, nodes[j].pos.y, nodes[j].pos.z);
-          }
-        }
-      }
+    root.position.x = baseX;
+    root.scale.setScalar(baseScale * (1 + Math.sin(progress * Math.PI) * .12));
+    root.rotation.y += (mx * .25 + Math.sin(progress * Math.PI * 2) * .35 - root.rotation.y) * k;
+    root.rotation.x += (my * .18 + progress * .3 - root.rotation.x) * k;
+    cloud.rotation.y = (still ? 0 : t * .00006) + progress * 2.5;
 
-      const lineGeometry = new THREE.BufferGeometry();
-      lineGeometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
-      const lineMaterial = new THREE.LineBasicMaterial({
-        color: 0x00d2ff,
-        transparent: true,
-        opacity: 0.12
-      });
-      const lineMesh = new THREE.LineSegments(lineGeometry, lineMaterial);
-      group.add(lineMesh);
+    const reach = .3 + .2 * link; // .5 = les dues meitats es toquen
+    halves.forEach((l, i) => {
+      const from = i ? B : A, to = from.clone().lerp(i ? A : B, reach);
+      l.geometry.setFromPoints([from, to]);
+      l.material.opacity = .35 + .55 * link;
+    });
+    hosts.forEach(h => { h.rotation.x = h.rotation.y = still ? .5 : t * .0004; });
+    packet.visible = link > .95 && !still;
+    packet.position.lerpVectors(A, B, (Math.sin(t * .0015) + 1) / 2); // anada i tornada
+    renderer.render(scene, camera);
+  }
 
-      // Estat d'interacció
-      let mouseX = 0, mouseY = 0;
-      let targetX = 0, targetY = 0;
-      let scrollProgress = 0;
+  const loop = t => { render(t); frame = requestAnimationFrame(loop); };
+  const start = () => { cancelAnimationFrame(frame); if (!still && !document.hidden) frame = requestAnimationFrame(loop); };
 
-      window.addEventListener('mousemove', (e) => {
-        mouseX = (e.clientX / window.innerWidth) - 0.5;
-        mouseY = (e.clientY / window.innerHeight) - 0.5;
-      });
+  addEventListener('resize', () => { resize(); render(performance.now()); });
+  addEventListener('pointermove', e => {
+    if (still || e.pointerType === 'touch') return;
+    mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5;
+  });
+  addEventListener('scroll', () => { if (still) render(); }, { passive: true });
+  document.addEventListener('visibilitychange', start); // pausa en pestanyes ocultes
 
-      window.addEventListener('scroll', () => {
-        scrollProgress = window.scrollY / Math.max(1, document.body.scrollHeight - window.innerHeight);
-      });
-
-      window.addEventListener('resize', () => {
-        camera.aspect = window.innerWidth / window.innerHeight;
-        camera.updateProjectionMatrix();
-        renderer.setSize(window.innerWidth, window.innerHeight);
-      });
-
-      function animate() {
-        requestAnimationFrame(animate);
-
-        // Rotació lenta base
-        group.rotation.y += 0.0015;
-        group.rotation.x += 0.0008;
-
-        // Parallax del ratón (suavitzat)
-        targetX = mouseX * 0.6;
-        targetY = mouseY * 0.6;
-        group.rotation.y += (targetX - group.rotation.y) * 0.04;
-        group.rotation.x += (targetY - group.rotation.x) * 0.04;
-
-        // Influencia del scroll en escala
-        const scale = 1 + scrollProgress * 0.15;
-        group.scale.set(scale, scale, scale);
-
-        renderer.render(scene, camera);
-      }
-
-      animate();
-    })();
-  </script>
+  resize(); render(); start();
+})();
+</script>
 </body>
 </html>
